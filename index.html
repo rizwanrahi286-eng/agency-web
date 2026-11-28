@@ -92,13 +92,10 @@
   </script>
   
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
 
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -106,7 +103,7 @@
   <!-- Floating Sticky Navigation (A1, A11, B14) -->
   <nav class="navbar" id="mainNav">
     <div class="nav-container" id="navContainer">
-      <a class="logo" href="index.html">Webli<span>tex</span></a>
+      <a class="logo" href="index.html"><img src="logo-transparent.png" alt="Weblitex — Web Development Agency in Umerkot, Pakistan" class="logo-img" width="558" height="103"></a>
       <ul class="nav-links">
         <li><a href="#home" class="is-active" data-section="home">Home</a></li>
         <li><a href="#AboutUs" data-section="AboutUs">About Us</a></li>
@@ -145,19 +142,8 @@
       
       <!-- Left Column: Copy, Ratings, CTAs, 3-Stat Trust Row -->
       <div class="hero-left">
-        <div class="rating-container" style="align-items:flex-start; margin-top:0; margin-bottom:14px;">
-          <div class="stars-row">
-            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
-            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
-            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
-            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
-            <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
-          </div>
-          <div class="rating-text">25+ projects delivered</div>
-        </div>
-
         <div class="hero-eyebrow">
-          <i class="fas fa-terminal"></i> Web Development Agency in Umerkot, Pakistan
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-terminal"/></svg> Web Development Agency in Umerkot, Pakistan
         </div>
 
         <h1 class="hero-title">
@@ -171,7 +157,7 @@
 
         <!-- Hero CTAs (A2) -->
         <div class="hero-buttons">
-          <a href="#projects" class="btn-primary">See Our Work <i class="fas fa-arrow-right"></i></a>
+          <a href="#projects" class="btn-primary">See Our Work <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></a>
           <a href="#contact" class="btn-secondary">Start a Project</a>
         </div>
 
@@ -192,19 +178,9 @@
         </div>
       </div>
 
-      <!-- Right Column: Stylized Browser Window Mockup & Floating Badges (B1) -->
+      <!-- Right Column: Real Project Showcase -->
       <div class="hero-right">
-        <div class="hero-mockup-wrapper">
-          <!-- Floating Badge 1 (Top Right) -->
-          <div class="floating-card card-top">
-            <div class="floating-icon success"><i class="fas fa-check-circle"></i></div>
-            <div class="floating-text-wrap">
-              <span class="floating-text-bold">+25 Projects</span>
-              <span class="floating-text-sub">Delivered on Time</span>
-            </div>
-          </div>
-
-          <!-- Stylized Browser Window -->
+        <div class="hero-showcase">
           <div class="hero-browser-window">
             <div class="browser-header-bar">
               <div class="browser-dots">
@@ -213,52 +189,27 @@
                 <div class="browser-dot green"></div>
               </div>
               <div class="browser-url-bar">
-                <i class="fas fa-lock"></i> https://weblitex.com/showcase
+                <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-lock"/></svg> https://weblitex.com/novacart.html
               </div>
             </div>
-            <div class="browser-preview-body">
-              <div class="preview-code-tag"><i class="fas fa-code"></i> NextGen Engineering</div>
-              <div class="preview-hero-headline">High-Performance Architecture &amp; Tailored Design</div>
-              <div class="preview-hero-bars">
-                <div class="preview-bar w80"></div>
-                <div class="preview-bar w60"></div>
+            <a href="novacart.html" class="hero-showcase-shot" aria-label="View the NovaCart project">
+              <img src="project-novacart.webp" alt="NovaCart — WooCommerce e-commerce store built by Weblitex" width="1440" height="900" fetchpriority="high">
+            </a>
+            <div class="hero-showcase-bar">
+              <div class="hero-showcase-meta">
+                <strong>NovaCart</strong>
+                <span>WooCommerce Store &middot; Built by Weblitex</span>
               </div>
-              <div class="preview-metrics-grid">
-                <div class="preview-metric-box">
-                  <span class="metric-val">99%</span>
-                  <span class="metric-lbl">Core Web Vitals</span>
-                </div>
-                <div class="preview-metric-box">
-                  <span class="metric-val">0.3s</span>
-                  <span class="metric-lbl">First Contentful Paint</span>
-                </div>
-                <div class="preview-metric-box">
-                  <span class="metric-val">A+</span>
-                  <span class="metric-lbl">Security Rating</span>
-                </div>
-                <div class="preview-metric-box">
-                  <span class="metric-val">SEO</span>
-                  <span class="metric-lbl">Structured Schema</span>
-                </div>
-              </div>
+              <span class="hero-showcase-chip">95+ PageSpeed</span>
             </div>
           </div>
 
-          <!-- Floating Badge 2 (Bottom Left) -->
-          <div class="floating-card card-bottom">
-            <div class="floating-icon heart"><i class="fas fa-heart"></i></div>
+          <!-- Floating Badge: honest delivery stat -->
+          <div class="floating-card hero-showcase-float">
+            <div class="floating-icon success"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg></div>
             <div class="floating-text-wrap">
-              <span class="floating-text-bold">100% Satisfaction</span>
-              <span class="floating-text-sub">5-Star Verified Reviews</span>
-            </div>
-          </div>
-
-          <!-- Floating Badge 3 (Rating) -->
-          <div class="floating-card card-rating">
-            <div class="floating-icon star"><i class="fas fa-star"></i></div>
-            <div class="floating-text-wrap">
-              <span class="floating-text-bold">5.0 Rating</span>
-              <span class="floating-text-sub">Across 4 Countries</span>
+              <span class="floating-text-bold">25+ Projects</span>
+              <span class="floating-text-sub">Delivered on Time</span>
             </div>
           </div>
         </div>
@@ -271,15 +222,15 @@
   <div class="trust-bar hero-trust-strip">
     <div class="trust-bar-inner">
       <span class="trust-bar-label">
-        <i class="fas fa-shield-alt trust-icon"></i>
+        <svg class="ic trust-icon" aria-hidden="true"><use href="icons.svg#fa-shield-alt"/></svg>
         Trusted by 25+ clients across 4 countries
       </span>
       <div class="trust-bar-pills">
-        <span class="trust-pill"><i class="fas fa-check-circle"></i> UK Healthcare</span>
-        <span class="trust-pill"><i class="fas fa-check-circle"></i> US Medical Billing</span>
-        <span class="trust-pill"><i class="fas fa-check-circle"></i> E-Commerce Brands</span>
-        <span class="trust-pill"><i class="fas fa-check-circle"></i> Luxury Real Estate</span>
-        <span class="trust-pill"><i class="fas fa-check-circle"></i> EdTech Portals</span>
+        <span class="trust-pill"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg> UK Healthcare</span>
+        <span class="trust-pill"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg> US Medical Billing</span>
+        <span class="trust-pill"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg> E-Commerce Brands</span>
+        <span class="trust-pill"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg> Luxury Real Estate</span>
+        <span class="trust-pill"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg> EdTech Portals</span>
       </div>
     </div>
   </div>
@@ -300,7 +251,7 @@
           <div class="card-image">
             <img src="project-bistro.webp" alt="Bistro — Restaurant Website" loading="lazy">
             <div class="card-overlay">
-              <span class="overlay-badge">View Case Study <i class="fas fa-arrow-right"></i></span>
+              <span class="overlay-badge">View Case Study <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></span>
             </div>
           </div>
           <div class="card-content">
@@ -311,7 +262,7 @@
               <span class="card-tag">Bistro</span>
               <span class="card-tag">Web Development</span>
             </div>
-            <a href="https://bistro-restaurant-ten.vercel.app/" target="_blank" rel="noopener" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
+            <a href="https://bistro-restaurant-ten.vercel.app/" target="_blank" rel="noopener" class="card-link">View Project <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></a>
           </div>
         </div>
 
@@ -320,7 +271,7 @@
           <div class="card-image">
             <img src="project-stc.webp" alt="STC Blog — Educational & Technology Publication Portal" loading="lazy">
             <div class="card-overlay">
-              <span class="overlay-badge">View Case Study <i class="fas fa-arrow-right"></i></span>
+              <span class="overlay-badge">View Case Study <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></span>
             </div>
           </div>
           <div class="card-content">
@@ -331,7 +282,7 @@
               <span class="card-tag">Tech Blog</span>
               <span class="card-tag">Education Portal</span>
             </div>
-            <a href="https://blogs.stc.edu.pk" target="_blank" rel="noopener" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
+            <a href="https://blogs.stc.edu.pk" target="_blank" rel="noopener" class="card-link">View Project <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></a>
           </div>
         </div>
 
@@ -340,7 +291,7 @@
           <div class="card-image">
             <img src="project-clinicrev.webp" alt="Clinic-Rev — Medical Billing Website" loading="lazy">
             <div class="card-overlay">
-              <span class="overlay-badge">View Case Study <i class="fas fa-arrow-right"></i></span>
+              <span class="overlay-badge">View Case Study <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></span>
             </div>
           </div>
           <div class="card-content">
@@ -351,7 +302,7 @@
               <span class="card-tag">Medical Billing</span>
               <span class="card-tag">Web Portal</span>
             </div>
-            <a href="https://clinicrev.vercel.app/" target="_blank" rel="noopener" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
+            <a href="https://clinicrev.vercel.app/" target="_blank" rel="noopener" class="card-link">View Project <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></a>
           </div>
         </div>
 
@@ -360,7 +311,7 @@
           <div class="card-image">
             <img src="project-novacart.webp" alt="NovaCart — Modern E-Commerce Platform" loading="lazy">
             <div class="card-overlay">
-              <span class="overlay-badge">View Case Study <i class="fas fa-arrow-right"></i></span>
+              <span class="overlay-badge">View Case Study <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></span>
             </div>
           </div>
           <div class="card-content">
@@ -371,7 +322,7 @@
               <span class="card-tag">E-Commerce</span>
               <span class="card-tag">Custom Checkout</span>
             </div>
-            <a href="novacart.html" target="_blank" rel="noopener" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
+            <a href="novacart.html" target="_blank" rel="noopener" class="card-link">View Project <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></a>
           </div>
         </div>
 
@@ -380,7 +331,7 @@
           <div class="card-image">
             <img src="project-apex.webp" alt="Apex Living — Luxury Real Estate Portal" loading="lazy">
             <div class="card-overlay">
-              <span class="overlay-badge">View Case Study <i class="fas fa-arrow-right"></i></span>
+              <span class="overlay-badge">View Case Study <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></span>
             </div>
           </div>
           <div class="card-content">
@@ -391,7 +342,7 @@
               <span class="card-tag">Custom Web App</span>
               <span class="card-tag">Interactive UI</span>
             </div>
-            <a href="apex-living.html" target="_blank" rel="noopener" class="card-link">View Project <i class="fas fa-arrow-right"></i></a>
+            <a href="apex-living.html" target="_blank" rel="noopener" class="card-link">View Project <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></a>
           </div>
         </div>
 
@@ -400,7 +351,7 @@
 
     <!-- Carousel Controls (A4: Accessible button dots) -->
     <div class="carousel-controls">
-      <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Previous project"><i class="fas fa-chevron-left"></i></button>
+      <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Previous project"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-chevron-left"/></svg></button>
       <div class="carousel-dots" id="carouselDots">
         <button type="button" class="dot active" data-index="0" aria-label="Go to project 1"></button>
         <button type="button" class="dot" data-index="1" aria-label="Go to project 2"></button>
@@ -408,7 +359,7 @@
         <button type="button" class="dot" data-index="3" aria-label="Go to project 4"></button>
         <button type="button" class="dot" data-index="4" aria-label="Go to project 5"></button>
       </div>
-      <button class="carousel-btn next-btn" id="nextBtn" aria-label="Next project"><i class="fas fa-chevron-right"></i></button>
+      <button class="carousel-btn next-btn" id="nextBtn" aria-label="Next project"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-chevron-right"/></svg></button>
     </div>
   </section>
 
@@ -458,7 +409,7 @@
         <div style="margin-top:28px;">
           <a href="#contact" class="social-cta">
             <span>Let’s Make It Happen</span>
-            <i class="fas fa-arrow-right"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg>
           </a>
         </div>
       </div>
@@ -466,28 +417,28 @@
       <!-- Stylized Graphic Card Beside Text (B4) -->
       <div class="about-visual-card">
         <div class="about-pillar">
-          <div class="about-pillar-icon"><i class="fas fa-bolt"></i></div>
+          <div class="about-pillar-icon"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bolt"/></svg></div>
           <div class="about-pillar-info">
             <h4>95+ PageSpeed Guaranteed</h4>
             <p>Sub-second load times with Core Web Vitals optimization and zero-bloat code.</p>
           </div>
         </div>
         <div class="about-pillar">
-          <div class="about-pillar-icon"><i class="fas fa-code"></i></div>
+          <div class="about-pillar-icon"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-code"/></svg></div>
           <div class="about-pillar-info">
             <h4>Zero-Bloat Custom Themes</h4>
             <p>Tailored WordPress engineering without heavy page builders or excess plugins.</p>
           </div>
         </div>
         <div class="about-pillar">
-          <div class="about-pillar-icon"><i class="fas fa-search"></i></div>
+          <div class="about-pillar-icon"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-search"/></svg></div>
           <div class="about-pillar-info">
             <h4>On-Page &amp; Schema SEO</h4>
             <p>Semantic HTML5 and JSON-LD structured data for top search visibility.</p>
           </div>
         </div>
         <div class="about-pillar">
-          <div class="about-pillar-icon"><i class="fas fa-headset"></i></div>
+          <div class="about-pillar-icon"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-headset"/></svg></div>
           <div class="about-pillar-info">
             <h4>24/7 Dedicated Support</h4>
             <p>Complimentary 30-day post-launch support and continuous retainer care.</p>
@@ -540,7 +491,7 @@
           <!-- Client Card 1 (Landscape) -->
           <div class="testimonial-card landscape-card">
             <div class="client-profile-col">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Dr. Harris Sterling" class="profile-img" loading="lazy">
+              <span class="profile-img client-monogram mono-1" aria-hidden="true">HS</span>
               <div class="profile-info">
                 <h3>Dr. Harris Sterling</h3>
                 <p>Director, Sterling Medical UK</p>
@@ -557,7 +508,7 @@
           <!-- Client Card 2 (Landscape) -->
           <div class="testimonial-card landscape-card">
             <div class="client-profile-col">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Zainab Mir" class="profile-img" loading="lazy">
+              <span class="profile-img client-monogram mono-2" aria-hidden="true">ZM</span>
               <div class="profile-info">
                 <h3>Zainab Mir</h3>
                 <p>Founder &amp; CEO, Zariyah Apparel</p>
@@ -574,7 +525,7 @@
           <!-- Client Card 3 (Landscape) -->
           <div class="testimonial-card landscape-card">
             <div class="client-profile-col">
-              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Felix Moreau" class="profile-img" loading="lazy">
+              <span class="profile-img client-monogram mono-3" aria-hidden="true">FM</span>
               <div class="profile-info">
                 <h3>Felix Moreau</h3>
                 <p>Co-Founder, Alpine Hospitality</p>
@@ -591,7 +542,7 @@
           <!-- Client Card 4 (Landscape) -->
           <div class="testimonial-card landscape-card">
             <div class="client-profile-col">
-              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80" alt="Ayesha Siddiqui" class="profile-img" loading="lazy">
+              <span class="profile-img client-monogram mono-4" aria-hidden="true">AS</span>
               <div class="profile-info">
                 <h3>Ayesha Siddiqui</h3>
                 <p>Managing Partner, Apex Advisory</p>
@@ -609,7 +560,7 @@
           <!-- Client Card 1 Duplicate -->
           <div class="testimonial-card landscape-card">
             <div class="client-profile-col">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Dr. Harris Sterling" class="profile-img" loading="lazy">
+              <span class="profile-img client-monogram mono-1" aria-hidden="true">HS</span>
               <div class="profile-info">
                 <h3>Dr. Harris Sterling</h3>
                 <p>Director, Sterling Medical UK</p>
@@ -626,7 +577,7 @@
           <!-- Client Card 2 Duplicate -->
           <div class="testimonial-card landscape-card">
             <div class="client-profile-col">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Zainab Mir" class="profile-img" loading="lazy">
+              <span class="profile-img client-monogram mono-2" aria-hidden="true">ZM</span>
               <div class="profile-info">
                 <h3>Zainab Mir</h3>
                 <p>Founder &amp; CEO, Zariyah Apparel</p>
@@ -643,7 +594,7 @@
           <!-- Client Card 3 Duplicate -->
           <div class="testimonial-card landscape-card">
             <div class="client-profile-col">
-              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Felix Moreau" class="profile-img" loading="lazy">
+              <span class="profile-img client-monogram mono-3" aria-hidden="true">FM</span>
               <div class="profile-info">
                 <h3>Felix Moreau</h3>
                 <p>Co-Founder, Alpine Hospitality</p>
@@ -660,7 +611,7 @@
           <!-- Client Card 4 Duplicate -->
           <div class="testimonial-card landscape-card">
             <div class="client-profile-col">
-              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80" alt="Ayesha Siddiqui" class="profile-img" loading="lazy">
+              <span class="profile-img client-monogram mono-4" aria-hidden="true">AS</span>
               <div class="profile-info">
                 <h3>Ayesha Siddiqui</h3>
                 <p>Managing Partner, Apex Advisory</p>
@@ -692,19 +643,19 @@
         <!-- Segmented Pill Triggers (B5) -->
         <div class="tabs-list" role="tablist">
           <button class="tab-trigger active" role="tab" aria-selected="true" data-target="restaurateurs">
-            <i class="fas fa-utensils"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-utensils"/></svg>
             <span>Restaurateurs</span>
           </button>
           <button class="tab-trigger" role="tab" aria-selected="false" data-target="real-estate">
-            <i class="fas fa-house"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-house"/></svg>
             <span>Real Estate Agents</span>
           </button>
           <button class="tab-trigger" role="tab" aria-selected="false" data-target="craft-businesses">
-            <i class="fas fa-wrench"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-wrench"/></svg>
             <span>Craft Businesses</span>
           </button>
           <button class="tab-trigger" role="tab" aria-selected="false" data-target="consultants">
-            <i class="fas fa-users"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-users"/></svg>
             <span>Consultants &amp; Coaches</span>
           </button>
         </div>
@@ -712,7 +663,7 @@
         <div class="tab-content" role="tabpanel">
           <!-- Tab 1 -->
           <div class="tab-panel active" id="restaurateurs">
-            <div class="panel-header-badge"><i class="fas fa-utensils"></i> Hospitality &amp; Restaurants</div>
+            <div class="panel-header-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-utensils"/></svg> Hospitality &amp; Restaurants</div>
             <div class="content-item">
               <h4>Problem</h4>
               <p>Your restaurant is amazing, but online it’s invisible. Menus are confusing, reservations frustrating, and potential guests don’t even know you exist.</p>
@@ -725,7 +676,7 @@
 
           <!-- Tab 2 -->
           <div class="tab-panel" id="real-estate">
-            <div class="panel-header-badge"><i class="fas fa-house"></i> Real Estate &amp; Properties</div>
+            <div class="panel-header-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-house"/></svg> Real Estate &amp; Properties</div>
             <div class="content-item">
               <h4>Problem</h4>
               <p>As a real estate agent, your listings get lost online. Limited visibility and generic content mean serious buyers never see your properties.</p>
@@ -738,7 +689,7 @@
 
           <!-- Tab 3 -->
           <div class="tab-panel" id="craft-businesses">
-            <div class="panel-header-badge"><i class="fas fa-wrench"></i> Artisans &amp; Craft Brands</div>
+            <div class="panel-header-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-wrench"/></svg> Artisans &amp; Craft Brands</div>
             <div class="content-item">
               <h4>Problem</h4>
               <p>Your work impresses in person, but online it feels like a brochure lost in the crowd. Visitors leave before they even understand your value.</p>
@@ -751,7 +702,7 @@
 
           <!-- Tab 4 -->
           <div class="tab-panel" id="consultants">
-            <div class="panel-header-badge"><i class="fas fa-users"></i> Professional Consulting</div>
+            <div class="panel-header-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-users"/></svg> Professional Consulting</div>
             <div class="content-item">
               <h4>Problem</h4>
               <p>You have valuable expertise, but struggle to stand out and attract clients in a crowded online space.</p>
@@ -778,7 +729,7 @@
       <div class="faq-item active">
         <button class="faq-trigger" aria-expanded="true">
           <span>How much does a professional website cost in Pakistan?</span>
-          <i class="fas fa-chevron-down"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-chevron-down"/></svg>
         </button>
         <div class="faq-answer">
           <p>In Pakistan, a professional business website typically ranges from PKR 50,000 to PKR 300,000 depending on page count, bespoke features, and integrations. Weblitex provides fixed project quotes with zero hidden fees — contact us directly on WhatsApp at +92 312 2412719 for an exact estimate.</p>
@@ -788,7 +739,7 @@
       <div class="faq-item">
         <button class="faq-trigger" aria-expanded="false">
           <span>How long does a typical project take from start to launch?</span>
-          <i class="fas fa-chevron-down"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-chevron-down"/></svg>
         </button>
         <div class="faq-answer">
           <p>A standard corporate or portfolio website takes 1–2 weeks. Custom WooCommerce e-commerce stores or complex client portals typically take 3–4 weeks, including complete UI/UX wireframing, QA testing, and search engine optimization.</p>
@@ -798,7 +749,7 @@
       <div class="faq-item">
         <button class="faq-trigger" aria-expanded="false">
           <span>Custom web development vs. WordPress: which is right for my business?</span>
-          <i class="fas fa-chevron-down"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-chevron-down"/></svg>
         </button>
         <div class="faq-answer">
           <p>WordPress is ideal if you want an easy dashboard to edit blogs, manage product catalogs, or run a standard store with zero-bloat custom themes. For unique web apps, interactive tools, or platforms requiring maximum speed and tailored logic, custom frontend engineering is the best fit.</p>
@@ -808,7 +759,7 @@
       <div class="faq-item">
         <button class="faq-trigger" aria-expanded="false">
           <span>Do you provide ongoing maintenance and technical support?</span>
-          <i class="fas fa-chevron-down"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-chevron-down"/></svg>
         </button>
         <div class="faq-answer">
           <p>Yes. Every website launch includes 30 days of complimentary post-deployment support. We also provide monthly maintenance retainers covering security audits, regular cloud backups, uptime monitoring, and Core Web Vitals speed tuning.</p>
@@ -818,7 +769,7 @@
       <div class="faq-item">
         <button class="faq-trigger" aria-expanded="false">
           <span>What is your revision and quality assurance policy?</span>
-          <i class="fas fa-chevron-down"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-chevron-down"/></svg>
         </button>
         <div class="faq-answer">
           <p>We work collaboratively through structured review milestones. All deliverables undergo cross-browser QA testing across mobile, tablet, and desktop viewports, ensuring 100% responsive accuracy before sign-off.</p>
@@ -828,7 +779,7 @@
       <div class="faq-item">
         <button class="faq-trigger" aria-expanded="false">
           <span>Does Weblitex provide on-page and technical SEO?</span>
-          <i class="fas fa-chevron-down"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-chevron-down"/></svg>
         </button>
         <div class="faq-answer">
           <p>Every website we engineer comes pre-configured with on-page SEO best practices: semantic HTML5 markup, JSON-LD structured schema data, optimized Open Graph and Twitter Card tags, XML sitemaps, and fast-loading media assets.</p>
@@ -851,28 +802,28 @@
         <div class="contact-info">
           <h3>Contact Details</h3>
           <div class="contact-detail">
-            <i class="fas fa-map-marker-alt contact-icon"></i>
+            <svg class="ic contact-icon" aria-hidden="true"><use href="icons.svg#fa-map-marker-alt"/></svg>
             <div class="contact-text">
               <h4>Location</h4>
               <p>Umerkot, Sindh, Pakistan</p>
             </div>
           </div>
           <div class="contact-detail">
-            <i class="fas fa-envelope contact-icon"></i>
+            <svg class="ic contact-icon" aria-hidden="true"><use href="icons.svg#fa-envelope"/></svg>
             <div class="contact-text">
               <h4>E-mail</h4>
               <a href="mailto:weblitexagency@gmail.com">weblitexagency@gmail.com</a>
             </div>
           </div>
           <div class="contact-detail">
-            <i class="fas fa-phone contact-icon"></i>
+            <svg class="ic contact-icon" aria-hidden="true"><use href="icons.svg#fa-phone"/></svg>
             <div class="contact-text">
               <h4>Phone Number</h4>
               <a href="tel:+923122412719">+92 312 2412719</a>
             </div>
           </div>
           <div class="contact-detail">
-            <i class="fas fa-clock contact-icon"></i>
+            <svg class="ic contact-icon" aria-hidden="true"><use href="icons.svg#fa-clock"/></svg>
             <div class="contact-text">
               <h4>Working Hours</h4>
               <p>Mon – Sat: 9:00 AM – 7:00 PM (PKT)</p>
@@ -882,12 +833,12 @@
           <!-- WhatsApp CTA Card Beside Form (B7) -->
           <div class="whatsapp-cta-card">
             <div class="whatsapp-cta-header">
-              <i class="fab fa-whatsapp"></i>
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg>
               <h4>Prefer direct conversation?</h4>
             </div>
             <p>Skip the email queue! Chat directly with our lead developers in Umerkot for real-time estimates and technical scoping.</p>
             <a href="https://wa.me/923122412719" target="_blank" rel="noopener" class="whatsapp-cta-btn">
-              <i class="fab fa-whatsapp"></i> Chat on WhatsApp: +92 312 2412719
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Chat on WhatsApp: +92 312 2412719
             </a>
           </div>
         </div>
@@ -948,12 +899,12 @@
       <div class="footer-grid">
         <!-- Col 1: Brand & Identity -->
         <div class="footer-col brand-col">
-          <a class="footer-logo logo" href="index.html">Webli<span>tex</span></a>
+          <a class="footer-logo logo" href="index.html"><img src="logo-transparent.png" alt="Weblitex — Web Development Agency in Umerkot, Pakistan" class="logo-img" width="558" height="103"></a>
           <p class="footer-bio">
             High-performance custom web development and tailored WordPress engineering. Proudly rooted in Umerkot, delivering world-class digital craftsmanship globally.
           </p>
           <div class="footer-location-badge">
-            <i class="fas fa-map-marker-alt"></i> Umerkot, Sindh, Pakistan
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-map-marker-alt"/></svg> Umerkot, Sindh, Pakistan
           </div>
         </div>
 
@@ -961,11 +912,11 @@
         <div class="footer-col">
           <h4 class="footer-col-title">Core Services</h4>
           <ul class="footer-col-links">
-            <li><a href="services.html#wordpress"><i class="fas fa-angle-right"></i> WordPress Development</a></li>
-            <li><a href="services.html#custom-web"><i class="fas fa-angle-right"></i> Custom Web Development</a></li>
-            <li><a href="services.html#wordpress"><i class="fas fa-angle-right"></i> WooCommerce Systems</a></li>
-            <li><a href="services.html#custom-web"><i class="fas fa-angle-right"></i> Full-Stack Web Apps</a></li>
-            <li><a href="services.html"><i class="fas fa-angle-right"></i> Performance &amp; SEO Audit</a></li>
+            <li><a href="services.html#wordpress"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> WordPress Development</a></li>
+            <li><a href="services.html#custom-web"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Custom Web Development</a></li>
+            <li><a href="services.html#wordpress"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> WooCommerce Systems</a></li>
+            <li><a href="services.html#custom-web"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Full-Stack Web Apps</a></li>
+            <li><a href="services.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Performance &amp; SEO Audit</a></li>
           </ul>
         </div>
 
@@ -973,15 +924,15 @@
         <div class="footer-col">
           <h4 class="footer-col-title">Quick Links</h4>
           <ul class="footer-col-links">
-            <li><a href="index.html#home"><i class="fas fa-angle-right"></i> Home</a></li>
-            <li><a href="index.html#AboutUs"><i class="fas fa-angle-right"></i> About Us</a></li>
-            <li><a href="index.html#projects"><i class="fas fa-angle-right"></i> Featured Work</a></li>
-            <li><a href="index.html#process"><i class="fas fa-angle-right"></i> Our Process</a></li>
-            <li><a href="services.html"><i class="fas fa-angle-right"></i> Services Overview</a></li>
-            <li><a href="team.html"><i class="fas fa-angle-right"></i> Our Team</a></li>
-            <li><a href="index.html#Reference"><i class="fas fa-angle-right"></i> Client Reviews</a></li>
-            <li><a href="index.html#faq"><i class="fas fa-angle-right"></i> FAQ</a></li>
-            <li><a href="index.html#contact"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+            <li><a href="index.html#home"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Home</a></li>
+            <li><a href="index.html#AboutUs"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> About Us</a></li>
+            <li><a href="index.html#projects"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Featured Work</a></li>
+            <li><a href="index.html#process"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Our Process</a></li>
+            <li><a href="services.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Services Overview</a></li>
+            <li><a href="team.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Our Team</a></li>
+            <li><a href="index.html#Reference"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Client Reviews</a></li>
+            <li><a href="index.html#faq"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> FAQ</a></li>
+            <li><a href="index.html#contact"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-angle-right"/></svg> Contact Us</a></li>
           </ul>
         </div>
 
@@ -989,21 +940,17 @@
         <div class="footer-col contact-col">
           <h4 class="footer-col-title">Get in Touch</h4>
           <div class="footer-contact-item">
-            <i class="fas fa-envelope"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-envelope"/></svg>
             <a href="mailto:weblitexagency@gmail.com">weblitexagency@gmail.com</a>
           </div>
           <div class="footer-contact-item">
-            <i class="fas fa-phone-alt"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-phone-alt"/></svg>
             <a href="tel:+923122412719">+92 312 2412719</a>
           </div>
           <div class="footer-socials">
-            <!-- TODO: add real profile URL -->
-            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/rizwanrahi286-eng" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <!-- TODO: add real profile URL -->
-            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <!-- TODO: add real profile URL -->
-            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/weblitexagency/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-instagram"/></svg></a>
+            <a href="https://github.com/rizwanrahi286-eng" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-github"/></svg></a>
+            <a href="https://wa.me/923122412719" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg></a>
           </div>
         </div>
       </div>
@@ -1031,7 +978,7 @@
   <div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
     <div class="privacy-modal-header">
       <div class="privacy-modal-title-wrap">
-        <div class="privacy-modal-badge"><i class="fas fa-file-contract"></i> Official Document</div>
+        <div class="privacy-modal-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-file-contract"/></svg> Official Document</div>
         <h3 id="privacyModalTitle">Weblitex Privacy &amp; Cookie Policy</h3>
       </div>
       <button class="privacy-modal-close" id="closePrivacyModalBtn" aria-label="Close Privacy Policy">&times;</button>
@@ -1070,7 +1017,7 @@
   <div class="legal-modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
     <div class="legal-modal-header">
       <div class="legal-modal-title-wrap">
-        <div class="legal-modal-badge"><i class="fas fa-gavel"></i> Legal Agreement</div>
+        <div class="legal-modal-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-gavel"/></svg> Legal Agreement</div>
         <h3 id="termsModalTitle">Weblitex Terms of Service</h3>
       </div>
       <button class="legal-modal-close" id="closeTermsModalBtn" aria-label="Close Terms of Service">&times;</button>
@@ -1110,7 +1057,7 @@
   <div class="legal-modal" id="cookieSettingsModal" role="dialog" aria-modal="true" aria-labelledby="cookieSettingsModalTitle">
     <div class="legal-modal-header">
       <div class="legal-modal-title-wrap">
-        <div class="legal-modal-badge"><i class="fas fa-sliders-h"></i> Cookie Preferences</div>
+        <div class="legal-modal-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-sliders-h"/></svg> Cookie Preferences</div>
         <h3 id="cookieSettingsModalTitle">Cookie &amp; Storage Settings</h3>
       </div>
       <button class="legal-modal-close" id="closeCookieSettingsModalBtn" aria-label="Close Cookie Settings">&times;</button>

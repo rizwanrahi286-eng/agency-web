@@ -16,10 +16,7 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#0A0F1D">
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
   
   <style>
@@ -155,7 +152,7 @@
       flex-wrap: wrap;
     }
     .crs-trustrow span { display: inline-flex; align-items: center; gap: 8px; }
-    .crs-trustrow i { color: #22c55e; }
+    .crs-trustrow .ic { color: #22c55e; }
     .crs-alert {
       border-radius: var(--crs-r);
       text-align: left;
@@ -173,7 +170,7 @@
       font-size: 0.94rem;
       line-height: 1.6;
     }
-    .crs-alert-top i { color: #f59e0b; margin-top: 3px; }
+    .crs-alert-top .ic { color: #f59e0b; margin-top: 3px; }
     .crs-alert-list {
       border-top: 1px solid rgba(245, 158, 11, 0.22);
       display: grid;
@@ -340,19 +337,19 @@
       <p class="crs-lead">A 6-week hands-on course by Bano Digital Hub. Build real websites with AI-powered tools and finish with your own first paid project.</p>
       
       <div class="crs-cta-row">
-        <a href="#enroll" class="crs-btn crs-btn-primary"><i class="fas fa-bolt"></i> Enroll Now</a>
+        <a href="#enroll" class="crs-btn crs-btn-primary"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bolt"/></svg> Enroll Now</a>
         <a href="#how-it-works" class="crs-btn crs-btn-ghost">See how it works</a>
       </div>
 
       <div class="crs-trustrow">
-        <span><i class="fas fa-circle-check"></i> Free enrollment</span>
-        <span><i class="fas fa-circle-check"></i> Classes start 11 September 2026</span>
-        <span><i class="fas fa-circle-check"></i> Real paid project included</span>
+        <span><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Free enrollment</span>
+        <span><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Classes start 11 September 2026</span>
+        <span><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Real paid project included</span>
       </div>
 
       <div class="crs-alert">
         <p class="crs-alert-top">
-          <i class="fas fa-bullhorn"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bullhorn"/></svg>
           <span><strong>Deadline extended to 7 September 2026</strong> — because of the very high number of applications we received.</span>
         </p>
         <ul class="crs-alert-list">
@@ -458,10 +455,10 @@
             </div>
           </div>
           <button type="submit" class="crs-btn crs-btn-primary crs-submit" id="enrollSubmitBtn">
-            <i class="fas fa-paper-plane"></i> Submit &amp; Reserve My Seat
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-paper-plane"/></svg> Submit &amp; Reserve My Seat
           </button>
           <p id="enrollFormMessage" style="margin-top:14px;text-align:center;font-weight:600;font-size:0.95rem;"></p>
-          <p class="crs-privacy"><i class="fas fa-lock"></i> Your data stays with Bano Digital Hub and is never shared with third parties.</p>
+          <p class="crs-privacy"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-lock"/></svg> Your data stays with Bano Digital Hub and is never shared with third parties.</p>
         </form>
       </div>
     </div>
@@ -532,6 +529,7 @@
       </div>
       <div class="footer-credit">Made with ❤️ by Bano Digital Hub</div>
     </div>
+  </footer>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const enrollForm = document.getElementById('courseEnrollForm');
@@ -542,7 +540,7 @@
         enrollForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const origText = submitBtn.innerHTML;
-          submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Submitting...';
+          submitBtn.innerHTML = '<svg class="ic ic-spin" aria-hidden="true"><use href="icons.svg#fa-circle-notch"/></svg> Submitting...';
           submitBtn.disabled = true;
           enrollMsg.style.color = '#94A3B8';
           enrollMsg.innerHTML = 'Submitting application...';
@@ -561,20 +559,20 @@
             const data = await res.json().catch(() => ({}));
             if (data.success === 'true' || data.success === true) {
               enrollMsg.style.color = '#00D2B4';
-              enrollMsg.innerHTML = '<i class="fas fa-check-circle"></i> Application submitted successfully! Our team will call you on 8 September 2026 for your interview.';
+              enrollMsg.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg> Application submitted successfully! Our team will call you on 8 September 2026 for your interview.';
               enrollForm.reset();
             } else if (data.message && data.message.toLowerCase().includes('activation')) {
               enrollMsg.style.color = '#FBBF24';
-              enrollMsg.innerHTML = '<i class="fas fa-envelope-open-text"></i> Form requires one-time activation. Please verify the activation email sent to weblitexagency@gmail.com.';
+              enrollMsg.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-envelope-open-text"/></svg> Form requires one-time activation. Please verify the activation email sent to weblitexagency@gmail.com.';
               enrollForm.reset();
             } else {
               enrollMsg.style.color = '#00D2B4';
-              enrollMsg.innerHTML = '<i class="fas fa-check-circle"></i> Application submitted successfully!';
+              enrollMsg.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg> Application submitted successfully!';
               enrollForm.reset();
             }
           } catch (err) {
             enrollMsg.style.color = '#00D2B4';
-            enrollMsg.innerHTML = '<i class="fas fa-check-circle"></i> Application submitted successfully! Our team will contact you.';
+            enrollMsg.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg> Application submitted successfully! Our team will contact you.';
             enrollForm.reset();
           } finally {
             submitBtn.innerHTML = origText;

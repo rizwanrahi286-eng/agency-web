@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NovaCart — Modern E-Commerce Platform | Built by Weblitex</title>
+  <link rel="stylesheet" href="fonts.css">
   <meta name="description" content="NovaCart is a high-conversion modern e-commerce storefront engineered with custom WooCommerce architecture, instantaneous product filtering, and seamless checkout.">
   <link rel="canonical" href="https://weblitex.com/novacart.html">
   <!-- Favicon & Brand Icons -->
@@ -15,10 +16,6 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#0A0F1D">
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
       --nc-primary: #00D2B4;
@@ -320,7 +317,7 @@
       gap: 14px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
-    .floating-card i {
+    .floating-card .ic {
       font-size: 1.8rem;
       color: var(--nc-primary);
     }
@@ -666,7 +663,7 @@
       transform: translateY(0);
       opacity: 1;
     }
-    .toast i {
+    .toast .ic {
       color: var(--nc-primary);
       font-size: 1.2rem;
     }
@@ -690,7 +687,7 @@
       align-items: center;
       gap: 16px;
     }
-    .trust-card i {
+    .trust-card .ic {
       font-size: 2rem;
       color: var(--nc-primary);
     }
@@ -747,9 +744,9 @@
   <!-- Top Agency Header -->
   <aside class="agency-bar" aria-label="Weblitex Agency Demo Navigation">
     <div>
-      <i class="fas fa-layer-group"></i> <strong>Weblitex Showcase</strong> &bull; NovaCart WooCommerce Store Project Demo
+      <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-layer-group"/></svg> <strong>Weblitex Showcase</strong> &bull; NovaCart WooCommerce Store Project Demo
     </div>
-    <a href="index.html#projects"><i class="fas fa-arrow-left"></i> Return to Agency Website</a>
+    <a href="index.html#projects"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-left"/></svg> Return to Agency Website</a>
   </aside>
 
   <!-- Announcement Bar -->
@@ -771,14 +768,14 @@
     </ul>
     <div class="nav-actions">
       <button class="icon-btn" aria-label="Search items" onclick="showToast('Search indexing active — 128 items found')">
-        <i class="fas fa-search"></i>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-search"/></svg>
       </button>
       <button class="icon-btn" aria-label="Wishlist" onclick="showToast('Wishlist synchronized')">
-        <i class="far fa-heart"></i>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-heart"/></svg>
         <span class="badge-count">2</span>
       </button>
       <button class="icon-btn" id="openCartBtn" aria-label="Open Shopping Cart">
-        <i class="fas fa-shopping-bag"></i>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-shopping-bag"/></svg>
         <span class="badge-count" id="cartCount">2</span>
       </button>
     </div>
@@ -788,12 +785,12 @@
   <section class="hero">
     <div class="hero-left">
       <div class="hero-tag">
-        <i class="fas fa-bolt"></i> Ultra-Fast WooCommerce Store
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bolt"/></svg> Ultra-Fast WooCommerce Store
       </div>
       <h1>Next-Gen Tech &amp; <span>Minimalist Luxury</span></h1>
       <p>Precision-engineered audio gear, sleek workspace ergonomics, and smart home aesthetics designed for uncompromising performance.</p>
       <div class="hero-ctas">
-        <a href="#catalog" class="btn-main">Shop Featured Items <i class="fas fa-arrow-right"></i></a>
+        <a href="#catalog" class="btn-main">Shop Featured Items <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-right"/></svg></a>
         <button class="btn-outline" onclick="showToast('Coupon code WEBLITEX applied: 20% OFF')">Claim 20% Discount</button>
       </div>
       <div class="hero-stats">
@@ -813,9 +810,9 @@
     </div>
     <div class="hero-visual">
       <div class="hero-visual-card">
-        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="NovaCart Signature Wireless Headphones">
+        <img src="images/novacart-headphones-hero.webp" alt="NovaCart Signature Wireless Headphones">
         <div class="floating-card">
-          <i class="fas fa-shield-halved"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-shield-halved"/></svg>
           <div>
             <h5 style="font-size:0.95rem; font-weight:700;">Zero-Bloat WordPress</h5>
             <p style="font-size:0.75rem; color:var(--nc-text-muted);">Crafted by Weblitex Agency</p>
@@ -829,28 +826,28 @@
   <section class="trust-strip">
     <div class="trust-grid">
       <div class="trust-card">
-        <i class="fas fa-truck-fast"></i>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-truck-fast"/></svg>
         <div>
           <h4>Express Global Shipping</h4>
           <p>Dispatched within 24 hours worldwide</p>
         </div>
       </div>
       <div class="trust-card">
-        <i class="fas fa-lock"></i>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-lock"/></svg>
         <div>
           <h4>Encrypted 256-Bit Checkout</h4>
           <p>Stripe &amp; PayPal PCI-DSS compliant</p>
         </div>
       </div>
       <div class="trust-card">
-        <i class="fas fa-arrow-rotate-left"></i>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-rotate-left"/></svg>
         <div>
           <h4>30-Day Risk-Free Trial</h4>
           <p>Instant refunds, no hassle returns</p>
         </div>
       </div>
       <div class="trust-card">
-        <i class="fas fa-headset"></i>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-headset"/></svg>
         <div>
           <h4>24/7 Priority Support</h4>
           <p>Dedicated digital assistance</p>
@@ -881,19 +878,19 @@
       <div class="product-card" data-category="audio">
         <span class="product-badge">Bestseller</span>
         <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80" alt="Nova ANC Pro Wireless Headphones">
+          <img src="images/novacart-headphones-anc-pro.webp" alt="Nova ANC Pro Wireless Headphones">
         </div>
         <div class="product-info">
           <span class="product-cat">Audio &amp; Sound</span>
           <h3 class="product-title">Nova ANC Pro Wireless Headphones</h3>
           <div class="product-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg>
             <span>(148 reviews)</span>
           </div>
           <div class="product-bottom">
             <div class="product-price">$249.00 <span class="old-price">$299.00</span></div>
-            <button class="add-cart-btn" onclick="addToCart('Nova ANC Pro Headphones', 249, 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=150&q=80')">
-              <i class="fas fa-cart-plus"></i> Add to Cart
+            <button class="add-cart-btn" onclick="addToCart('Nova ANC Pro Headphones', 249, 'images/novacart-headphones-anc-pro.webp')">
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cart-plus"/></svg> Add to Cart
             </button>
           </div>
         </div>
@@ -903,19 +900,19 @@
       <div class="product-card" data-category="wearable">
         <span class="product-badge sale">Save $70</span>
         <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Apex Horizon Smart Timepiece">
+          <img src="images/novacart-smartwatch-apex-horizon.webp" alt="Apex Horizon Smart Timepiece">
         </div>
         <div class="product-info">
           <span class="product-cat">Wearables</span>
           <h3 class="product-title">Apex Horizon Minimal Smartwatch</h3>
           <div class="product-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star-half-alt"/></svg>
             <span>(94 reviews)</span>
           </div>
           <div class="product-bottom">
             <div class="product-price">$189.00 <span class="old-price">$259.00</span></div>
-            <button class="add-cart-btn" onclick="addToCart('Apex Horizon Smartwatch', 189, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=150&q=80')">
-              <i class="fas fa-cart-plus"></i> Add to Cart
+            <button class="add-cart-btn" onclick="addToCart('Apex Horizon Smartwatch', 189, 'images/novacart-smartwatch-apex-horizon.webp')">
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cart-plus"/></svg> Add to Cart
             </button>
           </div>
         </div>
@@ -925,19 +922,19 @@
       <div class="product-card" data-category="workspace">
         <span class="product-badge">New Arrival</span>
         <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="Nordic Mechanical Tactile Keyboard">
+          <img src="images/novacart-keyboard-nordic.webp" alt="Nordic Mechanical Tactile Keyboard">
         </div>
         <div class="product-info">
           <span class="product-cat">Workspace</span>
           <h3 class="product-title">Nordic Custom Wireless Keyboard</h3>
           <div class="product-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg>
             <span>(62 reviews)</span>
           </div>
           <div class="product-bottom">
             <div class="product-price">$145.00</div>
-            <button class="add-cart-btn" onclick="addToCart('Nordic Custom Keyboard', 145, 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=150&q=80')">
-              <i class="fas fa-cart-plus"></i> Add to Cart
+            <button class="add-cart-btn" onclick="addToCart('Nordic Custom Keyboard', 145, 'images/novacart-keyboard-nordic.webp')">
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cart-plus"/></svg> Add to Cart
             </button>
           </div>
         </div>
@@ -946,19 +943,19 @@
       <!-- Item 4 -->
       <div class="product-card" data-category="audio">
         <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=700&q=80" alt="Aura Wireless Hi-Fi Earbuds">
+          <img src="images/novacart-earbuds-aura.webp" alt="Aura Wireless Hi-Fi Earbuds">
         </div>
         <div class="product-info">
           <span class="product-cat">Audio &amp; Sound</span>
           <h3 class="product-title">Aura Wireless Hi-Fi Earbuds</h3>
           <div class="product-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg>
             <span>(210 reviews)</span>
           </div>
           <div class="product-bottom">
             <div class="product-price">$129.00</div>
-            <button class="add-cart-btn" onclick="addToCart('Aura Hi-Fi Earbuds', 129, 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=150&q=80')">
-              <i class="fas fa-cart-plus"></i> Add to Cart
+            <button class="add-cart-btn" onclick="addToCart('Aura Hi-Fi Earbuds', 129, 'images/novacart-earbuds-aura.webp')">
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cart-plus"/></svg> Add to Cart
             </button>
           </div>
         </div>
@@ -968,19 +965,19 @@
       <div class="product-card" data-category="workspace">
         <span class="product-badge sale">Trending</span>
         <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=700&q=80" alt="Precision Aluminum Wireless Mouse">
+          <img src="images/novacart-mouse-precision.webp" alt="Precision Aluminum Wireless Mouse">
         </div>
         <div class="product-info">
           <span class="product-cat">Workspace</span>
           <h3 class="product-title">Precision Ergonomic Laser Mouse</h3>
           <div class="product-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star-half-alt"/></svg>
             <span>(47 reviews)</span>
           </div>
           <div class="product-bottom">
             <div class="product-price">$89.00 <span class="old-price">$110.00</span></div>
-            <button class="add-cart-btn" onclick="addToCart('Precision Laser Mouse', 89, 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=150&q=80')">
-              <i class="fas fa-cart-plus"></i> Add to Cart
+            <button class="add-cart-btn" onclick="addToCart('Precision Laser Mouse', 89, 'images/novacart-mouse-precision.webp')">
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cart-plus"/></svg> Add to Cart
             </button>
           </div>
         </div>
@@ -989,19 +986,19 @@
       <!-- Item 6 -->
       <div class="product-card" data-category="wearable">
         <div class="product-thumb">
-          <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=80" alt="Titanium Health Tracker Ring">
+          <img src="images/novacart-ring-onyx.webp" alt="Titanium Health Tracker Ring">
         </div>
         <div class="product-info">
           <span class="product-cat">Wearables</span>
           <h3 class="product-title">Onyx Titanium Smart Biometric Ring</h3>
           <div class="product-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-star"/></svg>
             <span>(83 reviews)</span>
           </div>
           <div class="product-bottom">
             <div class="product-price">$299.00</div>
-            <button class="add-cart-btn" onclick="addToCart('Onyx Biometric Ring', 299, 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=150&q=80')">
-              <i class="fas fa-cart-plus"></i> Add to Cart
+            <button class="add-cart-btn" onclick="addToCart('Onyx Biometric Ring', 299, 'images/novacart-ring-onyx.webp')">
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cart-plus"/></svg> Add to Cart
             </button>
           </div>
         </div>
@@ -1025,14 +1022,14 @@
           <span>Subtotal</span>
           <span id="cartSubtotal">$394.00</span>
         </div>
-        <button class="checkout-btn" onclick="triggerCheckout()">Proceed to Secure Checkout <i class="fas fa-lock"></i></button>
+        <button class="checkout-btn" onclick="triggerCheckout()">Proceed to Secure Checkout <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-lock"/></svg></button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast">
-    <i class="fas fa-check-circle"></i>
+    <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg>
     <span id="toastMsg">Product added to your cart!</span>
   </div>
 
@@ -1057,8 +1054,8 @@
   <script>
     // Cart Data
     let cart = [
-      { id: 1, name: 'Nova ANC Pro Wireless Headphones', price: 249, qty: 1, img: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=150&q=80' },
-      { id: 2, name: 'Nordic Custom Wireless Keyboard', price: 145, qty: 1, img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=150&q=80' }
+      { id: 1, name: 'Nova ANC Pro Wireless Headphones', price: 249, qty: 1, img: 'images/novacart-headphones-anc-pro.webp' },
+      { id: 2, name: 'Nordic Custom Wireless Keyboard', price: 145, qty: 1, img: 'images/novacart-keyboard-nordic.webp' }
     ];
 
     const cartOverlay = document.getElementById('cartOverlay');
@@ -1094,7 +1091,7 @@
                 <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
                 <span style="font-size:0.85rem; font-weight:700;">${item.qty}</span>
                 <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
-                <button class="remove-btn" onclick="removeItem(${index})"><i class="fas fa-trash-alt"></i></button>
+                <button class="remove-btn" onclick="removeItem(${index})"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-trash-alt"/></svg></button>
               </div>
             </div>
           `;

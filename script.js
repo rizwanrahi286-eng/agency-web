@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (honeyInput && honeyInput.value) {
         console.warn('Spam detected via honeypot.');
         formMessage.style.color = '#00D2B4';
-        formMessage.innerHTML = '<i class="fas fa-check-circle"></i> Thank you! Your message has been received.';
+        formMessage.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Thank you! Your message has been received.';
         contactForm.reset();
         return;
       }
@@ -338,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // 1. Validate required fields
       if (!nameVal || !emailVal || !messageVal) {
         formMessage.style.color = '#F87171';
-        formMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please fill out all required fields (Name, Email, Message).';
+        formMessage.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-exclamation"/></svg> Please fill out all required fields (Name, Email, Message).';
         return;
       }
 
@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
       if (!emailRegex.test(emailVal)) {
         formMessage.style.color = '#F87171';
-        formMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please provide a valid email address (e.g., name@gmail.com).';
+        formMessage.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-exclamation"/></svg> Please provide a valid email address (e.g., name@gmail.com).';
         emailInput.focus();
         return;
       }
@@ -358,10 +358,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // 4. Update UI to sending state
       const originalBtnText = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
+      submitBtn.innerHTML = '<svg class="ic ic-spin" aria-hidden="true"><use href="icons.svg#fa-circle-notch"/></svg> Sending...';
       submitBtn.disabled = true;
       formMessage.style.color = '#94A3B8';
-      formMessage.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending your message to weblitexagency@gmail.com...';
+      formMessage.innerHTML = '<svg class="ic ic-spin" aria-hidden="true"><use href="icons.svg#fa-circle-notch"/></svg> Sending your message to weblitexagency@gmail.com...';
 
       // 5. Submit via FormSubmit AJAX or fallback to native iframe submission
       try {
@@ -389,18 +389,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (result.success === 'true' || result.success === true) {
           formMessage.style.color = '#00D2B4';
-          formMessage.innerHTML = `<i class="fas fa-check-circle"></i> Thank you, <strong>${nameVal}</strong>! Your message has been sent successfully to Weblitex.`;
+          formMessage.innerHTML = `<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Thank you, <strong>${nameVal}</strong>! Your message has been sent successfully to Weblitex.`;
           contactForm.reset();
         } else if (result.message && result.message.toLowerCase().includes('activation')) {
           formMessage.style.color = '#FBBF24';
-          formMessage.innerHTML = '<i class="fas fa-envelope-open-text"></i> <strong>Activation Notice:</strong> Please check <strong>weblitexagency@gmail.com</strong> and click the FormSubmit activation link.';
+          formMessage.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-envelope-open-text"/></svg> <strong>Activation Notice:</strong> Please check <strong>weblitexagency@gmail.com</strong> and click the FormSubmit activation link.';
           contactForm.reset();
         } else {
           // If AJAX response has another format, submit via iframe fallback
           if (hiddenContactIframe) {
             hiddenContactIframe.onload = function() {
               formMessage.style.color = '#00D2B4';
-              formMessage.innerHTML = `<i class="fas fa-check-circle"></i> Thank you, <strong>${nameVal}</strong>! Your message has been sent successfully to Weblitex.`;
+              formMessage.innerHTML = `<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Thank you, <strong>${nameVal}</strong>! Your message has been sent successfully to Weblitex.`;
               contactForm.reset();
             };
           }
@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hiddenContactIframe) {
           hiddenContactIframe.onload = function() {
             formMessage.style.color = '#00D2B4';
-            formMessage.innerHTML = `<i class="fas fa-check-circle"></i> Thank you, <strong>${nameVal}</strong>! Your message has been sent successfully to Weblitex.`;
+            formMessage.innerHTML = `<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Thank you, <strong>${nameVal}</strong>! Your message has been sent successfully to Weblitex.`;
             contactForm.reset();
           };
         }
@@ -529,227 +529,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 9. Weblitex Quantum Reticle Interactive Follower & Comet Stardust Engine
-  const isMobilePhoneOnly = window.matchMedia('(max-width: 600px) and (hover: none)').matches;
-
-  if (!isMobilePhoneOnly) {
-    // 1. Create and inject cursor canvas, ring, and core dot if not present
-    let canvas = document.getElementById('cursorCanvas');
-    if (!canvas) {
-      canvas = document.createElement('canvas');
-      canvas.id = 'cursorCanvas';
-      document.body.appendChild(canvas);
-    }
-
-    let ring = document.querySelector('.cursor-ring');
-    if (!ring) {
-      ring = document.createElement('div');
-      ring.className = 'cursor-ring cursor-hidden';
-      document.body.appendChild(ring);
-    }
-
-    let core = document.querySelector('.cursor-core');
-    if (!core) {
-      core = document.createElement('div');
-      core.className = 'cursor-core cursor-hidden';
-      document.body.appendChild(core);
-    }
-
-    const ctx = canvas.getContext('2d');
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-    let isVisible = false;
-    let lastMouseX = -100;
-    let lastMouseY = -100;
-
-    // Particles array
-    const particles = [];
-    const colors = ['#00D2B4', '#06B6D4', '#38BDF8', '#FFFFFF'];
-
-    class StardustParticle {
-      constructor(x, y, vx, vy, size, color, maxLife) {
-        this.x = x;
-        this.y = y;
-        this.vx = vx;
-        this.vy = vy;
-        this.size = size;
-        this.color = color;
-        this.maxLife = maxLife;
-        this.life = maxLife;
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.vx *= 0.95;
-        this.vy *= 0.95;
-        this.life--;
-      }
-
-      draw(context) {
-        const progress = this.life / this.maxLife;
-        const currentSize = this.size * progress;
-        if (currentSize <= 0.1) return;
-
-        context.save();
-        context.globalAlpha = progress * 0.85;
-        context.fillStyle = this.color;
-        context.shadowBlur = 8;
-        context.shadowColor = this.color;
-        context.beginPath();
-        context.arc(this.x, this.y, currentSize, 0, Math.PI * 2);
-        context.fill();
-        context.restore();
-      }
-    }
-
-    // Spawn movement comet particles
-    function spawnCometParticle(x, y, dx, dy) {
-      const angle = Math.atan2(dy, dx) + Math.PI + (Math.random() - 0.5) * 0.8;
-      const speed = Math.random() * 1.5 + 0.5;
-      const vx = Math.cos(angle) * speed;
-      const vy = Math.sin(angle) * speed;
-      const size = Math.random() * 2.8 + 1.2;
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      const maxLife = Math.floor(Math.random() * 20) + 18;
-      particles.push(new StardustParticle(x, y, vx, vy, size, color, maxLife));
-    }
-
-    // Spawn explosive kinetic burst on click
-    function spawnClickBurst(x, y) {
-      const count = 16;
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.3;
-        const speed = Math.random() * 3.5 + 2;
-        const vx = Math.cos(angle) * speed;
-        const vy = Math.sin(angle) * speed;
-        const size = Math.random() * 3.2 + 1.5;
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        const maxLife = Math.floor(Math.random() * 25) + 20;
-        particles.push(new StardustParticle(x, y, vx, vy, size, color, maxLife));
-      }
-    }
-
-    // Mouse Move Event
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-
-      if (!isVisible) {
-        isVisible = true;
-        ring.classList.remove('cursor-hidden');
-        core.classList.remove('cursor-hidden');
-        ringX = mouseX;
-        ringY = mouseY;
-      }
-
-      const dx = mouseX - lastMouseX;
-      const dy = mouseY - lastMouseY;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist > 4) {
-        spawnCometParticle(mouseX, mouseY, dx, dy);
-        if (dist > 25) {
-          spawnCometParticle(mouseX - dx * 0.5, mouseY - dy * 0.5, dx, dy);
-        }
-      }
-
-      lastMouseX = mouseX;
-      lastMouseY = mouseY;
-    });
-
-    // Mouse Down / Up Events
-    window.addEventListener('mousedown', (e) => {
-      ring.classList.add('cursor-down');
-      core.classList.add('cursor-down');
-      spawnClickBurst(e.clientX, e.clientY);
-    });
-
-    window.addEventListener('mouseup', () => {
-      ring.classList.remove('cursor-down');
-      core.classList.remove('cursor-down');
-    });
-
-    // Window Leave / Enter
-    document.addEventListener('mouseleave', () => {
-      isVisible = false;
-      ring.classList.add('cursor-hidden');
-      core.classList.add('cursor-hidden');
-    });
-
-    document.addEventListener('mouseenter', () => {
-      isVisible = true;
-      ring.classList.remove('cursor-hidden');
-      core.classList.remove('cursor-hidden');
-    });
-
-    // Interactive Hover Elements Detection
-    function attachHoverListeners() {
-      const interactiveTargets = document.querySelectorAll(
-        'a, button, input, textarea, select, [role="button"], .project-card, .tab-trigger, .dot, .carousel-btn, .UpdateBell-bell, .menu-btn, .service-pillar-card, .process-step-card'
-      );
-
-      interactiveTargets.forEach((target) => {
-        target.addEventListener('mouseenter', () => {
-          if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
-            ring.classList.add('cursor-text');
-            core.classList.add('cursor-text');
-          } else {
-            ring.classList.add('cursor-hover');
-            core.classList.add('cursor-hover');
-          }
-        });
-
-        target.addEventListener('mouseleave', () => {
-          ring.classList.remove('cursor-hover');
-          core.classList.remove('cursor-hover');
-          ring.classList.remove('cursor-text');
-          core.classList.remove('cursor-text');
-        });
-      });
-    }
-
-    attachHoverListeners();
-
-    // Main 60-120fps Animation Loop
-    function renderCursor() {
-      // 1. Lerp smooth magnetic outer ring
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      core.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-
-      // 2. Clear canvas & update stardust particles
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.update();
-        p.draw(ctx);
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-        }
-      }
-
-      requestAnimationFrame(renderCursor);
-    }
-
-    requestAnimationFrame(renderCursor);
-  }
-
   // ============================================================
-  // 10. Smooth Scrolling Animation & Easing Effect for All Links
+  // 9. Smooth Scrolling Animation & Easing Effect for All Links
   // ============================================================
   function animatedSmoothScroll(targetY, duration = 750) {
     const startY = window.pageYOffset || document.documentElement.scrollTop;
@@ -814,15 +595,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (menuToggle && mobileMenu && mobileMenu.classList.contains('active')) {
           menuToggle.classList.remove('active');
           mobileMenu.classList.remove('active');
-        }
-
-        // Close update bell panel if open
-        if (bellPanel && bellPanel.classList.contains('active')) {
-          bellPanel.classList.remove('active');
-          if (bellBtn) {
-            bellBtn.classList.remove('open');
-            bellBtn.setAttribute('aria-expanded', 'false');
-          }
         }
 
         // Calculate target coordinate with sticky navbar offset + extra comfort margin

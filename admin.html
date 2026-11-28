@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard — User &amp; Device Control | Weblitex</title>
+  <link rel="stylesheet" href="fonts.css">
   
   <!-- Favicon & Brand Icons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
@@ -15,12 +16,8 @@
   <meta name="theme-color" content="#0A0F1D">
   
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- FontAwesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
@@ -254,7 +251,7 @@
       align-items: center;
       gap: 10px;
     }
-    .panel-head h2 i {
+    .panel-head h2 .ic {
       color: var(--color-brand);
     }
 
@@ -452,7 +449,7 @@
       color: #FFF;
       font-size: 0.86rem;
     }
-    .search-input-box i {
+    .search-input-box .ic {
       position: absolute;
       left: 12px;
       top: 50%;
@@ -643,7 +640,7 @@
       <a href="admin.html" class="admin-logo">
         Webli<span>tex</span>
       </a>
-      <span class="badge-admin-tag"><i class="fas fa-lock"></i> Admin Suite</span>
+      <span class="badge-admin-tag"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-lock"/></svg> Admin Suite</span>
     </div>
 
     <div class="admin-nav-actions">
@@ -652,10 +649,10 @@
         <span id="navAdminName">Rizwan Rahi</span>
       </div>
       <a href="portal.html" class="btn-action-sm" target="_blank" title="View User Portal">
-        <i class="fas fa-external-link-alt"></i> User Portal
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-external-link-alt"/></svg> User Portal
       </a>
       <button onclick="handleAdminLogout()" class="btn-action-sm btn-logout" title="Log Out">
-        <i class="fas fa-sign-out-alt"></i> Logout
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-sign-out-alt"/></svg> Logout
       </button>
     </div>
   </nav>
@@ -667,7 +664,7 @@
     <section class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-icon-wrap kpi-icon-cyan">
-          <i class="fas fa-users"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-users"/></svg>
         </div>
         <div class="kpi-info">
           <h3 id="statTotalUsers">0</h3>
@@ -677,7 +674,7 @@
 
       <div class="kpi-card">
         <div class="kpi-icon-wrap kpi-icon-blue">
-          <i class="fas fa-mobile-screen-button"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-mobile-screen-button"/></svg>
         </div>
         <div class="kpi-info">
           <h3 id="statBoundDevices">0</h3>
@@ -687,7 +684,7 @@
 
       <div class="kpi-card">
         <div class="kpi-icon-wrap kpi-icon-purple">
-          <i class="fas fa-shield-halved"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-shield-halved"/></svg>
         </div>
         <div class="kpi-info">
           <h3>1 Device</h3>
@@ -697,7 +694,7 @@
 
       <div class="kpi-card">
         <div class="kpi-icon-wrap kpi-icon-amber">
-          <i class="fab fa-whatsapp"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg>
         </div>
         <div class="kpi-info">
           <h3 id="statReadyTemplates">100%</h3>
@@ -712,7 +709,7 @@
       <!-- Panel 1: User & Profile Generator -->
       <section class="panel-card">
         <div class="panel-head">
-          <h2><i class="fas fa-user-plus"></i> Generate User Account</h2>
+          <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-user-plus"/></svg> Generate User Account</h2>
           <span style="font-size:0.8rem; color:#94A3B8;">Auto-binds single-device policy</span>
         </div>
 
@@ -728,7 +725,7 @@
               <div class="input-with-action">
                 <input type="text" id="newUsername" required placeholder="e.g. hammad_sheikh">
                 <button type="button" class="btn-inline-gen" onclick="autoSuggestUsername(true)" title="Auto generate username">
-                  <i class="fas fa-magic"></i> Auto
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-magic"/></svg> Auto
                 </button>
               </div>
             </div>
@@ -740,7 +737,7 @@
               <div class="input-with-action">
                 <input type="text" id="newPassword" required placeholder="Enter or auto-generate">
                 <button type="button" class="btn-inline-gen" onclick="autoGeneratePassword()" title="Generate secure password">
-                  <i class="fas fa-key"></i> Gen
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-key"/></svg> Gen
                 </button>
               </div>
             </div>
@@ -766,7 +763,7 @@
           </div>
 
           <button type="submit" class="btn-primary-gradient">
-            <i class="fas fa-user-check"></i> Generate User &amp; Prepare WhatsApp Message
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-user-check"/></svg> Generate User &amp; Prepare WhatsApp Message
           </button>
         </form>
       </section>
@@ -775,12 +772,12 @@
       <section class="panel-card">
         <div class="panel-head">
           <h2><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp Template Generator</h2>
-          <span style="font-size:0.8rem; color:#25D366; font-weight:700;"><i class="fas fa-bolt"></i> Live Format</span>
+          <span style="font-size:0.8rem; color:#25D366; font-weight:700;"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bolt"/></svg> Live Format</span>
         </div>
 
         <div class="whatsapp-card">
           <div class="whatsapp-header-badge">
-            <i class="fab fa-whatsapp"></i> Client Ready Message:
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Client Ready Message:
           </div>
 
           <div class="whatsapp-preview-box" id="waMessagePreview">
@@ -789,10 +786,10 @@ Fill user details on the left to preview the personalized WhatsApp template...
 
           <div class="whatsapp-actions">
             <button type="button" class="btn-copy-wa" id="btnCopyWA" onclick="copyWhatsAppMessage()">
-              <i class="fas fa-copy"></i> Copy Message
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-copy"/></svg> Copy Message
             </button>
             <a href="#" target="_blank" class="btn-direct-wa" id="btnSendWA" onclick="return validateAndOpenWA(event)">
-              <i class="fab fa-whatsapp"></i> Send via WhatsApp
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Send via WhatsApp
             </a>
           </div>
         </div>
@@ -803,15 +800,15 @@ Fill user details on the left to preview the personalized WhatsApp template...
     <!-- Panel 3: User Accounts & Device Bindings Table -->
     <section class="panel-card">
       <div class="panel-head">
-        <h2><i class="fas fa-address-book"></i> Active Accounts &amp; Device Sessions</h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-address-book"/></svg> Active Accounts &amp; Device Sessions</h2>
         <div style="display:flex; gap:10px;">
-          <button class="btn-action-sm" onclick="exportDatabaseJSON()"><i class="fas fa-download"></i> Backup JSON</button>
+          <button class="btn-action-sm" onclick="exportDatabaseJSON()"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-download"/></svg> Backup JSON</button>
         </div>
       </div>
 
       <div class="table-controls">
         <div class="search-input-box">
-          <i class="fas fa-search"></i>
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-search"/></svg>
           <input type="text" id="searchInput" placeholder="Search by name, username, phone..." oninput="renderUserTable()">
         </div>
         <div style="font-size:0.82rem; color:#94A3B8;">
@@ -845,7 +842,7 @@ Fill user details on the left to preview the personalized WhatsApp template...
   <div class="modal-overlay" id="editModal">
     <div class="modal-box">
       <div class="panel-head" style="margin-bottom:16px;">
-        <h2><i class="fas fa-user-edit"></i> Edit User Profile</h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-user-edit"/></svg> Edit User Profile</h2>
         <button class="btn-action-sm" onclick="closeEditModal()">&times;</button>
       </div>
       <form id="editUserForm" onsubmit="handleSaveUserEdit(event)">
@@ -1013,14 +1010,14 @@ Fill user details on the left to preview the personalized WhatsApp template...
         if (user.activeDeviceId) {
           deviceBadge = `
             <div class="device-status-badge bound" title="Device ID: ${user.activeDeviceId}">
-              <i class="fas fa-lock"></i>
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-lock"/></svg>
               <span>${user.activeDeviceName || 'Active Device'}</span>
             </div>
           `;
         } else {
           deviceBadge = `
             <div class="device-status-badge unbound">
-              <i class="fas fa-unlock"></i>
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-unlock"/></svg>
               <span>Unbound (Any 1st Device)</span>
             </div>
           `;
@@ -1058,13 +1055,13 @@ Fill user details on the left to preview the personalized WhatsApp template...
                 <i class="fab fa-whatsapp" style="color:#25D366;"></i>
               </button>
               <button class="btn-tbl-action btn-tbl-reset" onclick="handleResetDevice('${user.id}')" title="Reset Single-Device Session (Allow new device)">
-                <i class="fas fa-rotate-left"></i> Reset Dev
+                <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-rotate-left"/></svg> Reset Dev
               </button>
               <button class="btn-tbl-action" onclick="openEditModal('${user.id}')" title="Edit Profile">
-                <i class="fas fa-pen"></i>
+                <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-pen"/></svg>
               </button>
               <button class="btn-tbl-action btn-tbl-del" onclick="handleDeleteUser('${user.id}')" title="Delete User">
-                <i class="fas fa-trash"></i>
+                <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-trash"/></svg>
               </button>
             </div>
           </td>
@@ -1094,7 +1091,7 @@ Fill user details on the left to preview the personalized WhatsApp template...
         const btn = document.getElementById('btnCopyWA');
         btn.innerHTML = '<i class="fas fa-check" style="color:#00D2B4;"></i> Copied!';
         setTimeout(() => {
-          btn.innerHTML = '<i class="fas fa-copy"></i> Copy Message';
+          btn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-copy"/></svg> Copy Message';
         }, 2000);
       });
     }

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apex Living — Ultra Luxury Real Estate &amp; Architectural Residences | Built by Weblitex</title>
+  <link rel="stylesheet" href="fonts.css">
   <meta name="description" content="Apex Living is a premier luxury real estate web portal featuring interactive property tours, architectural galleries, dynamic search filters, and direct WhatsApp lead capture.">
   <link rel="canonical" href="https://weblitex.com/apex-living.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
@@ -12,10 +13,6 @@
   <link rel="shortcut icon" href="favicon.ico?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
       --al-primary: #00D2B4;
@@ -156,7 +153,7 @@
       position: relative;
       padding: 120px 5% 100px;
       background: linear-gradient(180deg, rgba(10, 15, 29, 0.7) 0%, rgba(10, 15, 29, 0.95) 100%),
-                  url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+                  url('images/apex-penthouse-lumina-dubai.webp') center/cover no-repeat;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -386,7 +383,7 @@
       align-items: center;
       gap: 6px;
     }
-    .spec-item i {
+    .spec-item .ic {
       color: var(--al-primary);
     }
     .property-footer {
@@ -566,9 +563,9 @@
   <!-- Top Agency Banner -->
   <aside class="agency-bar" aria-label="Weblitex Agency Demo Navigation">
     <div>
-      <i class="fas fa-gem"></i> <strong>Weblitex Showcase</strong> &bull; Apex Living Luxury Real Estate Portal Demo
+      <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-gem"/></svg> <strong>Weblitex Showcase</strong> &bull; Apex Living Luxury Real Estate Portal Demo
     </div>
-    <a href="index.html#projects"><i class="fas fa-arrow-left"></i> Return to Agency Website</a>
+    <a href="index.html#projects"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-arrow-left"/></svg> Return to Agency Website</a>
   </aside>
 
   <!-- Navigation -->
@@ -584,14 +581,14 @@
       <li><a href="index.html#contact">Hire Weblitex</a></li>
     </ul>
     <button class="btn-vip" onclick="openModal('VIP Private Portfolio Access')">
-      <i class="fas fa-key"></i> Book Private Tour
+      <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-key"/></svg> Book Private Tour
     </button>
   </header>
 
   <!-- Hero Banner -->
   <section class="hero">
     <div class="hero-badge">
-      <i class="fas fa-crown"></i> Architectural Masterpieces Worldwide
+      <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-crown"/></svg> Architectural Masterpieces Worldwide
     </div>
     <h1>The World's Most <em>Coveted</em> Living Spaces</h1>
     <p>Discover ultra-prime penthouses, private island sanctuaries, and bespoke architectural sanctuaries tailored for the discerning few.</p>
@@ -599,7 +596,7 @@
     <!-- Search Filter Bar -->
     <div class="search-filter-card">
       <div class="filter-group">
-        <label><i class="fas fa-location-dot"></i> Global Location</label>
+        <label><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-location-dot"/></svg> Global Location</label>
         <select id="locationSelect">
           <option value="all">All Locations (Global)</option>
           <option value="dubai">Dubai, UAE</option>
@@ -610,7 +607,7 @@
       </div>
       <div class="filter-divider"></div>
       <div class="filter-group">
-        <label><i class="fas fa-building"></i> Property Type</label>
+        <label><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-building"/></svg> Property Type</label>
         <select id="typeSelect">
           <option value="all">All Architectural Types</option>
           <option value="penthouse">Sky Penthouse</option>
@@ -620,7 +617,7 @@
       </div>
       <div class="filter-divider"></div>
       <div class="filter-group">
-        <label><i class="fas fa-tag"></i> Price Bracket</label>
+        <label><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-tag"/></svg> Price Bracket</label>
         <select id="priceSelect">
           <option value="all">Any Price</option>
           <option value="tier1">$5M – $10M</option>
@@ -629,7 +626,7 @@
         </select>
       </div>
       <button class="search-btn" onclick="filterProperties()">
-        <i class="fas fa-search"></i> Search Listings
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-search"/></svg> Search Listings
       </button>
     </div>
   </section>
@@ -648,22 +645,22 @@
       <!-- Property 1 -->
       <div class="property-card" data-location="dubai" data-type="penthouse">
         <div class="property-thumb">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="The Lumina Penthouse, Dubai Marina">
+          <img src="images/apex-penthouse-lumina-dubai.webp" alt="The Lumina Penthouse, Dubai Marina">
           <span class="property-tag">Penthouse Collection</span>
-          <span class="property-tour-badge"><i class="fas fa-cube"></i> 3D Virtual Tour</span>
+          <span class="property-tour-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cube"/></svg> 3D Virtual Tour</span>
         </div>
         <div class="property-body">
-          <div class="property-location"><i class="fas fa-map-pin"></i> Palm Jumeirah, Dubai</div>
+          <div class="property-location"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-map-pin"/></svg> Palm Jumeirah, Dubai</div>
           <h3 class="property-title">The Lumina Horizon Triplex Penthouse</h3>
           <div class="property-specs">
-            <span class="spec-item"><i class="fas fa-bed"></i> 5 Beds</span>
-            <span class="spec-item"><i class="fas fa-bath"></i> 7 Baths</span>
-            <span class="spec-item"><i class="fas fa-vector-square"></i> 9,450 sq ft</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bed"/></svg> 5 Beds</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bath"/></svg> 7 Baths</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-vector-square"/></svg> 9,450 sq ft</span>
           </div>
           <div class="property-footer">
             <div class="property-price">$18,500,000</div>
             <button class="whatsapp-inquire-btn" onclick="openModal('The Lumina Horizon Penthouse ($18.5M)')">
-              <i class="fab fa-whatsapp"></i> Inquire Direct
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Inquire Direct
             </button>
           </div>
         </div>
@@ -672,22 +669,22 @@
       <!-- Property 2 -->
       <div class="property-card" data-location="beverly" data-type="estate">
         <div class="property-thumb">
-          <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80" alt="Bel-Air Modern Architectural Haven">
+          <img src="images/apex-villa-belair.webp" alt="Bel-Air Modern Architectural Haven">
           <span class="property-tag">Hillside Estate</span>
-          <span class="property-tour-badge"><i class="fas fa-cube"></i> 3D Virtual Tour</span>
+          <span class="property-tour-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cube"/></svg> 3D Virtual Tour</span>
         </div>
         <div class="property-body">
-          <div class="property-location"><i class="fas fa-map-pin"></i> Bel-Air, Beverly Hills, CA</div>
+          <div class="property-location"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-map-pin"/></svg> Bel-Air, Beverly Hills, CA</div>
           <h3 class="property-title">Villa Promontory Cantilever Estate</h3>
           <div class="property-specs">
-            <span class="spec-item"><i class="fas fa-bed"></i> 6 Beds</span>
-            <span class="spec-item"><i class="fas fa-bath"></i> 9 Baths</span>
-            <span class="spec-item"><i class="fas fa-vector-square"></i> 14,200 sq ft</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bed"/></svg> 6 Beds</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bath"/></svg> 9 Baths</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-vector-square"/></svg> 14,200 sq ft</span>
           </div>
           <div class="property-footer">
             <div class="property-price">$29,000,000</div>
             <button class="whatsapp-inquire-btn" onclick="openModal('Villa Promontory Cantilever Estate ($29M)')">
-              <i class="fab fa-whatsapp"></i> Inquire Direct
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Inquire Direct
             </button>
           </div>
         </div>
@@ -696,22 +693,22 @@
       <!-- Property 3 -->
       <div class="property-card" data-location="london" data-type="penthouse">
         <div class="property-thumb">
-          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Mayfair Private Georgian Penthouse">
+          <img src="images/apex-penthouse-mayfair.webp" alt="Mayfair Private Georgian Penthouse">
           <span class="property-tag">Heritage Reimagined</span>
-          <span class="property-tour-badge"><i class="fas fa-cube"></i> 3D Virtual Tour</span>
+          <span class="property-tour-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cube"/></svg> 3D Virtual Tour</span>
         </div>
         <div class="property-body">
-          <div class="property-location"><i class="fas fa-map-pin"></i> Mayfair, London, UK</div>
+          <div class="property-location"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-map-pin"/></svg> Mayfair, London, UK</div>
           <h3 class="property-title">The Grosvenor Glass Pavilion</h3>
           <div class="property-specs">
-            <span class="spec-item"><i class="fas fa-bed"></i> 4 Beds</span>
-            <span class="spec-item"><i class="fas fa-bath"></i> 5 Baths</span>
-            <span class="spec-item"><i class="fas fa-vector-square"></i> 6,800 sq ft</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bed"/></svg> 4 Beds</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bath"/></svg> 5 Baths</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-vector-square"/></svg> 6,800 sq ft</span>
           </div>
           <div class="property-footer">
             <div class="property-price">£14,200,000</div>
             <button class="whatsapp-inquire-btn" onclick="openModal('The Grosvenor Glass Pavilion (£14.2M)')">
-              <i class="fab fa-whatsapp"></i> Inquire Direct
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Inquire Direct
             </button>
           </div>
         </div>
@@ -720,22 +717,22 @@
       <!-- Property 4 -->
       <div class="property-card" data-location="ny" data-type="penthouse">
         <div class="property-thumb">
-          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="Tribeca Architectural Loft">
+          <img src="images/apex-loft-tribeca.webp" alt="Tribeca Architectural Loft">
           <span class="property-tag">Bespoke Loft</span>
-          <span class="property-tour-badge"><i class="fas fa-cube"></i> 3D Virtual Tour</span>
+          <span class="property-tour-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cube"/></svg> 3D Virtual Tour</span>
         </div>
         <div class="property-body">
-          <div class="property-location"><i class="fas fa-map-pin"></i> Tribeca, New York</div>
+          <div class="property-location"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-map-pin"/></svg> Tribeca, New York</div>
           <h3 class="property-title">The Franklin Sky Residence</h3>
           <div class="property-specs">
-            <span class="spec-item"><i class="fas fa-bed"></i> 4 Beds</span>
-            <span class="spec-item"><i class="fas fa-bath"></i> 4 Baths</span>
-            <span class="spec-item"><i class="fas fa-vector-square"></i> 5,600 sq ft</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bed"/></svg> 4 Beds</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bath"/></svg> 4 Baths</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-vector-square"/></svg> 5,600 sq ft</span>
           </div>
           <div class="property-footer">
             <div class="property-price">$16,800,000</div>
             <button class="whatsapp-inquire-btn" onclick="openModal('The Franklin Sky Residence ($16.8M)')">
-              <i class="fab fa-whatsapp"></i> Inquire Direct
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Inquire Direct
             </button>
           </div>
         </div>
@@ -744,22 +741,22 @@
       <!-- Property 5 -->
       <div class="property-card" data-location="dubai" data-type="villa">
         <div class="property-thumb">
-          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Emirates Hills Mediterranean Palace">
+          <img src="images/apex-palace-emirates-hills.webp" alt="Emirates Hills Mediterranean Palace">
           <span class="property-tag">Private Sanctuary</span>
-          <span class="property-tour-badge"><i class="fas fa-cube"></i> 3D Virtual Tour</span>
+          <span class="property-tour-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cube"/></svg> 3D Virtual Tour</span>
         </div>
         <div class="property-body">
-          <div class="property-location"><i class="fas fa-map-pin"></i> Emirates Hills, Dubai</div>
+          <div class="property-location"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-map-pin"/></svg> Emirates Hills, Dubai</div>
           <h3 class="property-title">Serenity Waterside Mansion</h3>
           <div class="property-specs">
-            <span class="spec-item"><i class="fas fa-bed"></i> 7 Beds</span>
-            <span class="spec-item"><i class="fas fa-bath"></i> 10 Baths</span>
-            <span class="spec-item"><i class="fas fa-vector-square"></i> 18,500 sq ft</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bed"/></svg> 7 Beds</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bath"/></svg> 10 Baths</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-vector-square"/></svg> 18,500 sq ft</span>
           </div>
           <div class="property-footer">
             <div class="property-price">$34,000,000</div>
             <button class="whatsapp-inquire-btn" onclick="openModal('Serenity Waterside Mansion ($34M)')">
-              <i class="fab fa-whatsapp"></i> Inquire Direct
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Inquire Direct
             </button>
           </div>
         </div>
@@ -768,22 +765,22 @@
       <!-- Property 6 -->
       <div class="property-card" data-location="beverly" data-type="villa">
         <div class="property-thumb">
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Trousdale Estates Modern Glass House">
+          <img src="images/apex-house-trousdale.webp" alt="Trousdale Estates Modern Glass House">
           <span class="property-tag">Mid-Century Modern</span>
-          <span class="property-tour-badge"><i class="fas fa-cube"></i> 3D Virtual Tour</span>
+          <span class="property-tour-badge"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-cube"/></svg> 3D Virtual Tour</span>
         </div>
         <div class="property-body">
-          <div class="property-location"><i class="fas fa-map-pin"></i> Trousdale, Beverly Hills</div>
+          <div class="property-location"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-map-pin"/></svg> Trousdale, Beverly Hills</div>
           <h3 class="property-title">The Glass Pavilion at Trousdale</h3>
           <div class="property-specs">
-            <span class="spec-item"><i class="fas fa-bed"></i> 5 Beds</span>
-            <span class="spec-item"><i class="fas fa-bath"></i> 6 Baths</span>
-            <span class="spec-item"><i class="fas fa-vector-square"></i> 8,200 sq ft</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bed"/></svg> 5 Beds</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bath"/></svg> 6 Baths</span>
+            <span class="spec-item"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-vector-square"/></svg> 8,200 sq ft</span>
           </div>
           <div class="property-footer">
             <div class="property-price">$22,500,000</div>
             <button class="whatsapp-inquire-btn" onclick="openModal('The Glass Pavilion at Trousdale ($22.5M)')">
-              <i class="fab fa-whatsapp"></i> Inquire Direct
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Inquire Direct
             </button>
           </div>
         </div>
@@ -812,7 +809,7 @@
           <textarea rows="3" placeholder="I would like to request private documentation and a 3D tour link."></textarea>
         </div>
         <button type="submit" class="btn-submit-inquiry">
-          <i class="fab fa-whatsapp"></i> Send Direct WhatsApp Inquiry
+          <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Send Direct WhatsApp Inquiry
         </button>
       </form>
     </div>

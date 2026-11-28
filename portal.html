@@ -15,14 +15,11 @@
   <meta name="theme-color" content="#0A0F1D">
   
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- FontAwesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Shared CSS -->
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -175,7 +172,7 @@
       font-size: 0.88rem;
       color: #CBD5E1;
     }
-    .security-info i {
+    .security-info .ic {
       color: #34D399;
       font-size: 1.2rem;
     }
@@ -214,7 +211,7 @@
       border-bottom: 1px solid var(--portal-card-border);
       padding-bottom: 12px;
     }
-    .card-box h2 i {
+    .card-box h2 .ic {
       color: var(--portal-accent);
     }
 
@@ -312,7 +309,7 @@
         <span id="topBarUsername" style="font-size:0.75rem; color:#94A3B8;">@username</span>
       </div>
       <button onclick="handleUserLogout()" class="btn-portal-logout" title="Sign Out">
-        <i class="fas fa-sign-out-alt"></i> Logout
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-sign-out-alt"/></svg> Logout
       </button>
     </div>
   </nav>
@@ -327,7 +324,7 @@
         <p>Your dedicated Weblitex digital workspace and deliverables hub.</p>
       </div>
       <div class="role-badge-large" id="badgeRole">
-        <i class="fas fa-shield-halved"></i>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-shield-halved"/></svg>
         <span id="roleText">Client Portal</span>
       </div>
     </section>
@@ -335,14 +332,14 @@
     <!-- Strict Single-Device Status Indicator -->
     <section class="security-status-bar">
       <div class="security-info">
-        <i class="fas fa-circle-check"></i>
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg>
         <div>
           <span>Security Protocol: <strong>Single-Device Protected</strong></span><br>
           <span style="font-size:0.78rem; color:#94A3B8;">This session is bound to your current device: <span id="currentDeviceLabel" style="color:#FFF;">Detecting...</span></span>
         </div>
       </div>
       <div style="font-size:0.75rem; color:#94A3B8; background:rgba(0,0,0,0.3); padding:4px 10px; border-radius:6px;">
-        <i class="fas fa-lock"></i> Auto Lockout Active
+        <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-lock"/></svg> Auto Lockout Active
       </div>
     </section>
 
@@ -352,10 +349,10 @@
       <!-- Col 1: Active Roadmaps & Deliverables -->
       <div>
         <div class="card-box">
-          <h2><i class="fas fa-layer-group"></i> Active Project &amp; Services Hub</h2>
+          <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-layer-group"/></svg> Active Project &amp; Services Hub</h2>
           
           <div class="project-milestone-item">
-            <div class="milestone-icon"><i class="fas fa-code"></i></div>
+            <div class="milestone-icon"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-code"/></svg></div>
             <div class="milestone-details">
               <h4>Custom Web Architecture &amp; High-Speed Deployment</h4>
               <p>Your bespoke development environment has been deployed on high-speed cloud edge servers with 99.9% uptime.</p>
@@ -363,7 +360,7 @@
           </div>
 
           <div class="project-milestone-item">
-            <div class="milestone-icon"><i class="fas fa-lock"></i></div>
+            <div class="milestone-icon"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-lock"/></svg></div>
             <div class="milestone-details">
               <h4>Single-Device Hardened Authentication</h4>
               <p>Real-time session lock active. If any other device attempts login, this device triggers auto-protection.</p>
@@ -371,7 +368,7 @@
           </div>
 
           <div class="project-milestone-item">
-            <div class="milestone-icon"><i class="fas fa-headset"></i></div>
+            <div class="milestone-icon"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-headset"/></svg></div>
             <div class="milestone-details">
               <h4>Dedicated Lead Engineer Consultation</h4>
               <p>Direct priority WhatsApp &amp; Concierge engineering support with Rizwan Rahi.</p>
@@ -380,7 +377,7 @@
         </div>
 
         <div class="card-box">
-          <h2><i class="fas fa-bell"></i> Official Announcements</h2>
+          <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-bell"/></svg> Official Announcements</h2>
           <p style="font-size:0.88rem; color:#CBD5E1; line-height:1.6;">
             Welcome to the new Weblitex unified portal! All project updates, invoices, and course materials are synchronized here. For assistance or device change requests, reach out directly to your account administrator.
           </p>
@@ -390,7 +387,7 @@
       <!-- Col 2: Profile Overview & Support -->
       <div>
         <div class="card-box">
-          <h2><i class="fas fa-id-card"></i> Account Details</h2>
+          <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-id-card"/></svg> Account Details</h2>
           <ul class="profile-meta-list">
             <li>
               <span class="meta-label">Full Name</span>
@@ -410,7 +407,7 @@
             </li>
             <li>
               <span class="meta-label">Account Status</span>
-              <span class="meta-value" style="color:#00D2B4;"><i class="fas fa-check-circle"></i> Active</span>
+              <span class="meta-value" style="color:#00D2B4;"><svg class="ic" aria-hidden="true"><use href="icons.svg#fa-check-circle"/></svg> Active</span>
             </li>
           </ul>
         </div>
@@ -421,7 +418,7 @@
             Need to reset your device or discuss a project milestone? Talk directly with our senior agency lead on WhatsApp.
           </p>
           <a href="https://wa.me/923294590286?text=Hi%20Rizwan%2C%20I%20am%20logged%20into%20Weblitex%20Portal%20and%20need%20assistance." target="_blank" class="btn-wa-support">
-            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#fa-whatsapp"/></svg> Chat on WhatsApp
           </a>
         </div>
       </div>
