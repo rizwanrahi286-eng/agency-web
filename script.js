@@ -1,636 +1,366 @@
-/**
- * WEBLITEX (WWW.WEBLITEX.COM) — INTERACTIVE ENGINE
- * Interactive carousel, sticky nav, tabs, counters, notifications & form delivery
- */
+/* Concept B v2 — Modern Motion.
+   Rotating hero word, typing code window, cursor-following card glow,
+   project form that opens WhatsApp. All motion is CSS/JS, no libraries. */
+(function () {
+  'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Sticky Nav Shrink on Scroll (Smooth proportional scaling)
-  const navContainer = document.getElementById('navContainer');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 30) {
-      navContainer.classList.add('scrolled');
-    } else {
-      navContainer.classList.remove('scrolled');
-    }
-  });
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 2. Mobile Menu Toggle
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const mLinks = document.querySelectorAll('.m-link');
+  // Footer year
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  if (menuToggle && mobileMenu) {
-    function toggleMobileMenu(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      const isOpen = mobileMenu.classList.toggle('active');
-      menuToggle.classList.toggle('active', isOpen);
-      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    }
+  // Header: floating pill once scrolled
+  var header = document.getElementById('siteHeader');
+  var onScroll = function () {
+    if (window.scrollY > 40) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-    menuToggle.addEventListener('click', toggleMobileMenu);
-
-    mLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        menuToggle.classList.remove('active');
-        mobileMenu.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
+  // Mobile menu: small centred dropdown panel over a blurred scrim.
+  // While open the page behind is inert (no scroll, no clicks, out of tab order).
+  // Closes instantly via X, tap outside (scrim), a link tap, or Escape.
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mobileNav');
+  var scrim = document.getElementById('menuScrim');
+  var mainEl = document.querySelector('main');
+  var footEl = document.querySelector('.site-footer');
+  var setMenu = function (open) {
+    if (!btn || !nav) return;
+    nav.classList.toggle('open', open);
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (scrim) scrim.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+    if (mainEl) { if (open) mainEl.setAttribute('inert', ''); else mainEl.removeAttribute('inert'); }
+    if (footEl) { if (open) footEl.setAttribute('inert', ''); else footEl.removeAttribute('inert'); }
+    if (open) { var first = nav.querySelector('a'); if (first) first.focus(); }
+    else btn.focus();
+  };
+  if (btn && nav) {
+    btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false);
     });
-
-    document.addEventListener('click', (e) => {
-      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
-        menuToggle.classList.remove('active');
-        mobileMenu.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
-        menuToggle.classList.remove('active');
-        mobileMenu.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      }
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
     });
   }
 
-  // 3. Navigation Links ScrollSpy & Active Indicator Underline
-  const desktopNavLinks = document.querySelectorAll('.nav-links a');
-  const mobileNavLinks = document.querySelectorAll('.mobile-links a');
-  const allNavAnchors = document.querySelectorAll('.nav-links a[href^="#"], .mobile-links a[href^="#"]');
-
-  const spySections = [
-    { id: 'home', el: document.getElementById('home'), targetHref: '#home' },
-    { id: 'projects', el: document.getElementById('projects'), targetHref: '#projects' },
-    { id: 'process', el: document.getElementById('process'), targetHref: '#process' },
-    { id: 'AboutUs', el: document.getElementById('AboutUs'), targetHref: '#AboutUs' },
-    { id: 'Reference', el: document.getElementById('Reference'), targetHref: '#Reference' },
-    { id: 'faq', el: document.getElementById('faq'), targetHref: '#faq' }
-  ];
-
-  function setActiveNavLink(targetHref) {
-    if (!targetHref) return;
-    desktopNavLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      if (href === targetHref || (targetHref === '#home' && (href === '#home' || href === 'index.html#home'))) {
-        link.classList.add('is-active');
-      } else if (href && href.startsWith('#')) {
-        link.classList.remove('is-active');
-      }
-    });
-
-    mobileNavLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      if (href === targetHref || (targetHref === '#home' && (href === '#home' || href === 'index.html#home'))) {
-        link.classList.add('is-active');
-      } else if (href && href.startsWith('#')) {
-        link.classList.remove('is-active');
-      }
-    });
-  }
-
-  // Smooth scroll and immediate active highlight on click
-  allNavAnchors.forEach(anchor => {
-    anchor.addEventListener('click', (e) => {
-      const targetHref = anchor.getAttribute('href');
-      if (targetHref && targetHref.startsWith('#')) {
-        const targetElement = document.getElementById(targetHref.substring(1));
-        if (targetElement) {
-          e.preventDefault();
-          setActiveNavLink(targetHref);
-          const navOffset = 80;
-          const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-          window.scrollTo({
-            top: targetHref === '#home' ? 0 : Math.max(0, elementPosition - navOffset),
-            behavior: 'smooth'
-          });
-          if (history.pushState) {
-            history.pushState(null, null, targetHref);
-          }
-        }
-      }
-    });
-  });
-
-  // Dynamic ScrollSpy
-  if (document.getElementById('home') && document.getElementById('AboutUs')) {
-    let scrollTimeout;
-    window.addEventListener('scroll', () => {
-      if (scrollTimeout) return;
-      scrollTimeout = setTimeout(() => {
-        scrollTimeout = null;
-        const scrollPosition = window.scrollY + 160;
-
-        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100) {
-          setActiveNavLink('#Reference');
-          return;
-        }
-
-        let currentSectionHref = '#home';
-        spySections.forEach(section => {
-          if (section.el) {
-            const sectionTop = section.el.offsetTop;
-            if (scrollPosition >= sectionTop) {
-              currentSectionHref = section.targetHref;
-            }
-          }
-        });
-        setActiveNavLink(currentSectionHref);
-      }, 40);
-    });
-
-    if (window.location.hash) {
-      setTimeout(() => {
-        setActiveNavLink(window.location.hash);
-      }, 100);
-    }
-  }
-
-  // 4. Featured Projects Modern Scroll-Snap Carousel (B3)
-  const carouselContainer = document.querySelector('.carousel-container');
-  const carousel = document.getElementById('projectCarousel');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const dots = document.querySelectorAll('.carousel-dots .dot');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  if (carouselContainer && projectCards.length > 0) {
-    function getCardStep() {
-      const card = projectCards[0];
-      return card ? card.offsetWidth + 24 : 380;
-    }
-
-    function updateActiveDot() {
-      const scrollLeft = carouselContainer.scrollLeft;
-      const step = getCardStep();
-      const activeIdx = Math.round(scrollLeft / step);
-      dots.forEach((dot, idx) => {
-        if (idx === Math.min(activeIdx, dots.length - 1)) {
-          dot.classList.add('active');
-        } else {
-          dot.classList.remove('active');
-        }
+  // Reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        const step = getCardStep();
-        carouselContainer.scrollBy({ left: step, behavior: 'smooth' });
+    }, { threshold: 0.1, rootMargin: '0px 0px 60% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+    // Safety nets: reveal anything near the viewport after 1s, and after
+    // 2s reveal everything, so no content or control is ever stuck invisible.
+    setTimeout(function () {
+      items.forEach(function (el) {
+        if (el.classList.contains('in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 2 && r.bottom > 0) el.classList.add('in');
       });
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        const step = getCardStep();
-        carouselContainer.scrollBy({ left: -step, behavior: 'smooth' });
-      });
-    }
-
-    dots.forEach((dot, idx) => {
-      dot.addEventListener('click', () => {
-        const step = getCardStep();
-        carouselContainer.scrollTo({ left: idx * step, behavior: 'smooth' });
-        dots.forEach(d => d.classList.remove('active'));
-        dot.classList.add('active');
-      });
-    });
-
-    carouselContainer.addEventListener('scroll', () => {
-      window.requestAnimationFrame(updateActiveDot);
-    }, { passive: true });
-  }
-
-  // 5. Support / Services Tabs (B5)
-  const tabTriggers = document.querySelectorAll('.tab-trigger');
-  const tabPanels = document.querySelectorAll('.tab-panel');
-
-  tabTriggers.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabTriggers.forEach(t => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tabPanels.forEach(p => p.classList.remove('active'));
-
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      const targetId = btn.getAttribute('data-target');
-      const targetPanel = document.getElementById(targetId);
-      if (targetPanel) {
-        targetPanel.classList.add('active');
-      }
-    });
-  });
-
-  // 6. Number Counter Animation on Scroll (B4)
-  const counters = document.querySelectorAll('.counter-value');
-  let animated = false;
-
-  // 6b. FAQ Accordion Interaction (B9)
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
-    const trigger = item.querySelector('.faq-trigger');
-    if (trigger) {
-      trigger.addEventListener('click', () => {
-        const isOpen = item.classList.contains('active');
-        // Close all items
-        faqItems.forEach(other => {
-          other.classList.remove('active');
-          const otherTrigger = other.querySelector('.faq-trigger');
-          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
-        });
-        // Toggle clicked item
-        if (!isOpen) {
-          item.classList.add('active');
-          trigger.setAttribute('aria-expanded', 'true');
-        }
-      });
-    }
-  });
-
-  // 6c. Scroll Reveal Animations (B13)
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const revealElements = document.querySelectorAll('.reveal, .process-card, .achievement-card, .social-media-container, .contact-info, .contact-form');
-    const revealObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    revealElements.forEach(el => revealObserver.observe(el));
+    }, 1000);
+    setTimeout(function () {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }, 2000);
   } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed'));
+    items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  function runCounters() {
-    counters.forEach(counter => {
-      const target = +counter.getAttribute('data-target');
-      const duration = 1600;
-      const stepTime = 25;
-      const totalSteps = duration / stepTime;
-      const increment = target / totalSteps;
-      let current = 0;
-
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-          counter.textContent = target;
-          clearInterval(timer);
-        } else {
-          counter.textContent = Math.floor(current);
+  // Active nav link: highlight the section in view
+  var navLinks = document.querySelectorAll('.site-nav a:not(.btn)');
+  var sections = ['services', 'work', 'process', 'about', 'contact'].map(function (id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window && navLinks.length && sections.length) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          navLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
         }
-      }, stepTime);
-    });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (s) { so.observe(s); });
   }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !animated) {
-        animated = true;
-        runCounters();
-      }
+  // ---------- Rotating words: hero ("trust. / growth. / sales.") and
+  // Selected Work heading ("works. / sells. / lasts."). Same slide/fade style.
+  var setupRotator = function (rotator) {
+    var words = Array.prototype.slice.call(rotator.querySelectorAll('.rot-word'));
+    if (words.length < 2) return;
+    var current = 0;
+    var timer = null;
+    var paused = reduceMotion;
+    var sizeSlot = function () {
+      var max = 0;
+      words.forEach(function (w) {
+        var probe = w.cloneNode(true);
+        probe.style.cssText = 'position:absolute;visibility:hidden;opacity:1;transform:none;';
+        rotator.appendChild(probe);
+        max = Math.max(max, probe.offsetWidth);
+        rotator.removeChild(probe);
+      });
+      rotator.style.width = max + 'px';
+    };
+    sizeSlot();
+    window.addEventListener('resize', sizeSlot);
+    var show = function (next) {
+      var prev = words[current];
+      var word = words[next];
+      prev.classList.remove('is-active');
+      prev.classList.add('is-leaving');
+      word.classList.add('is-active');
+      setTimeout(function () { prev.classList.remove('is-leaving'); }, 500);
+      current = next;
+    };
+    var schedule = function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (paused || document.hidden) { schedule(); return; }
+        show((current + 1) % words.length);
+        schedule();
+      }, 2600);
+    };
+    rotator.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
+    rotator.addEventListener('mouseleave', function () { paused = reduceMotion; schedule(); });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !paused) schedule();
     });
-  }, { threshold: 0.3 });
+    if (!reduceMotion) schedule();
+  };
+  document.querySelectorAll('.rotator').forEach(setupRotator);
 
-  const achievementsSec = document.querySelector('.achievements-section');
-  if (achievementsSec) observer.observe(achievementsSec);
-
-  // 7. Contact Form Direct Delivery with FormSubmit & Anti-Spam Protection
-  const contactForm = document.getElementById('contactForm');
-  const formMessage = document.getElementById('formMessage');
-  const hiddenContactIframe = document.getElementById('hidden_contact_iframe');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const submitBtn = contactForm.querySelector('.submit-btn');
-      const nameInput = contactForm.querySelector('#name');
-      const emailInput = contactForm.querySelector('#email');
-      const phoneInput = contactForm.querySelector('#phone');
-      const serviceInput = contactForm.querySelector('#service');
-      const messageInput = contactForm.querySelector('#message');
-      const honeyInput = contactForm.querySelector('input[name="_honey"]');
-      const replytoInput = document.getElementById('replytoInput');
-      const subjectInput = document.getElementById('subjectInput');
-
-      // Honeypot spam check: if filled by bot, silently succeed
-      if (honeyInput && honeyInput.value) {
-        console.warn('Spam detected via honeypot.');
-        formMessage.style.color = '#00D2B4';
-        formMessage.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Thank you! Your message has been received.';
-        contactForm.reset();
-        return;
+  // ---------- Typing code window ----------
+  var codeText = document.getElementById('codeText');
+  var codeTab = document.getElementById('codeTab');
+  var codeWindow = document.getElementById('codeWindow');
+  if (codeText && codeTab && codeWindow) {
+    var snippets = [
+      {
+        tab: 'novacart.html', lang: 'html',
+        src: '<div class="card">\n  <h3>Aura Earbuds</h3>\n  <button>Order on WhatsApp</button>\n</div>'
+      },
+      {
+        tab: 'nova.json', lang: 'json',
+        src: '{\n  "nova": "How can I help?",\n  "open": "Mon-Sat, 9am-7pm"\n}'
+      },
+      {
+        tab: 'whatsapp.js', lang: 'js',
+        src: 'function orderOnWhatsApp(product) {\n  const msg = "I want to order: " + product;\n  window.open("https://wa.me/923122412719?text=" + msg);\n}'
       }
+    ];
 
-      const nameVal = nameInput ? nameInput.value.trim() : '';
-      const emailVal = emailInput ? emailInput.value.trim() : '';
-      const phoneVal = phoneInput ? phoneInput.value.trim() : '';
-      const serviceVal = serviceInput ? serviceInput.value : '';
-      const messageVal = messageInput ? messageInput.value.trim() : '';
+    var esc = function (s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    };
 
-      // 1. Validate required fields
-      if (!nameVal || !emailVal || !messageVal) {
-        formMessage.style.color = '#F87171';
-        formMessage.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-exclamation"/></svg> Please fill out all required fields (Name, Email, Message).';
-        return;
-      }
-
-      // 2. Strict Email Format Validation
-      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-      if (!emailRegex.test(emailVal)) {
-        formMessage.style.color = '#F87171';
-        formMessage.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-exclamation"/></svg> Please provide a valid email address (e.g., name@gmail.com).';
-        emailInput.focus();
-        return;
-      }
-
-      // 3. Map reply-to and customized subject
-      const customSubject = `New Project Inquiry from ${nameVal} - Weblitex`;
-      if (replytoInput) replytoInput.value = emailVal;
-      if (subjectInput) subjectInput.value = customSubject;
-
-      // 4. Update UI to sending state
-      const originalBtnText = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<svg class="ic ic-spin" aria-hidden="true"><use href="icons.svg#fa-circle-notch"/></svg> Sending...';
-      submitBtn.disabled = true;
-      formMessage.style.color = '#94A3B8';
-      formMessage.innerHTML = '<svg class="ic ic-spin" aria-hidden="true"><use href="icons.svg#fa-circle-notch"/></svg> Sending your message to weblitexagency@gmail.com...';
-
-      // 5. Submit via FormSubmit AJAX or fallback to native iframe submission
-      try {
-        const payload = {
-          name: nameVal,
-          email: emailVal,
-          phone: phoneVal || 'Not provided',
-          service: serviceVal || 'General Inquiry',
-          message: messageVal,
-          _subject: customSubject,
-          _replyto: emailVal,
-          _template: 'table'
-        };
-
-        const response = await fetch('https://formsubmit.co/ajax/weblitexagency@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        const result = await response.json().catch(() => ({}));
-
-        if (result.success === 'true' || result.success === true) {
-          formMessage.style.color = '#00D2B4';
-          formMessage.innerHTML = `<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Thank you, <strong>${nameVal}</strong>! Your message has been sent successfully to Weblitex.`;
-          contactForm.reset();
-        } else if (result.message && result.message.toLowerCase().includes('activation')) {
-          formMessage.style.color = '#FBBF24';
-          formMessage.innerHTML = '<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-envelope-open-text"/></svg> <strong>Activation Notice:</strong> Please check <strong>weblitexagency@gmail.com</strong> and click the FormSubmit activation link.';
-          contactForm.reset();
-        } else {
-          // If AJAX response has another format, submit via iframe fallback
-          if (hiddenContactIframe) {
-            hiddenContactIframe.onload = function() {
-              formMessage.style.color = '#00D2B4';
-              formMessage.innerHTML = `<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Thank you, <strong>${nameVal}</strong>! Your message has been sent successfully to Weblitex.`;
-              contactForm.reset();
-            };
-          }
-          contactForm.submit();
+    var tokenize = function (src, lang) {
+      var tokens = [];
+      var push = function (cls, text) { if (text) tokens.push({ c: cls, s: text }); };
+      var re, m, last = 0;
+      if (lang === 'html') {
+        re = /(<!--[\s\S]*?-->)|(<\/?[a-zA-Z][\w-]*)|(\/?>)|([\w-]+)(=)("[^"]*")|(\s+)|([^\s<>]+)/g;
+        while ((m = re.exec(src))) {
+          if (m.index > last) push('pln', src.slice(last, m.index));
+          if (m[1]) push('com', m[1]);
+          else if (m[2]) push('tag', m[2]);
+          else if (m[3]) push('pun', m[3]);
+          else if (m[4]) { push('pln', m[4]); push('pun', m[5]); push('str', m[6]); }
+          else if (m[7]) push('pln', m[7]);
+          else if (m[8]) push('pln', m[8]);
+          last = re.lastIndex;
         }
-      } catch (err) {
-        console.warn('AJAX submission failed, attempting native iframe fallback:', err);
-        if (hiddenContactIframe) {
-          hiddenContactIframe.onload = function() {
-            formMessage.style.color = '#00D2B4';
-            formMessage.innerHTML = `<svg class="ic" aria-hidden="true"><use href="icons.svg#fa-circle-check"/></svg> Thank you, <strong>${nameVal}</strong>! Your message has been sent successfully to Weblitex.`;
-            contactForm.reset();
-          };
+      } else if (lang === 'json') {
+        re = /("(?:[^"\\]|\\.)*")(\s*:)?|(-?\d+(?:\.\d+)?)|([{}\[\],:])|(\s+)|(true|false|null)/g;
+        while ((m = re.exec(src))) {
+          if (m.index > last) push('pln', src.slice(last, m.index));
+          if (m[1]) push(m[2] ? 'kw' : 'str', m[1]);
+          else if (m[2]) push('pun', m[2]);
+          else if (m[3]) push('num', m[3]);
+          else if (m[4]) push('pun', m[4]);
+          else if (m[5]) push('pln', m[5]);
+          else if (m[6]) push('kw', m[6]);
+          last = re.lastIndex;
         }
-        contactForm.submit();
-      } finally {
-        submitBtn.innerHTML = originalBtnText;
-        submitBtn.disabled = false;
-      }
-    });
-  }
-
-  // 8. Legal Modals (Privacy Policy, Terms of Service, Cookie Settings)
-  const privacyModal = document.getElementById('privacyModal');
-  const privacyModalBackdrop = document.getElementById('privacyModalBackdrop');
-  const openPrivacyPolicyBtn = document.getElementById('openPrivacyPolicyBtn');
-  const closePrivacyModalBtn = document.getElementById('closePrivacyModalBtn');
-  const closePrivacyModalFooterBtn = document.getElementById('closePrivacyModalFooterBtn');
-
-  function openPrivacyModal() {
-    if (privacyModal) privacyModal.classList.add('active');
-    if (privacyModalBackdrop) privacyModalBackdrop.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closePrivacyModal() {
-    if (privacyModal) privacyModal.classList.remove('active');
-    if (privacyModalBackdrop) privacyModalBackdrop.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  if (openPrivacyPolicyBtn) openPrivacyPolicyBtn.addEventListener('click', openPrivacyModal);
-  if (closePrivacyModalBtn) closePrivacyModalBtn.addEventListener('click', closePrivacyModal);
-  if (closePrivacyModalFooterBtn) closePrivacyModalFooterBtn.addEventListener('click', closePrivacyModal);
-  if (privacyModalBackdrop) privacyModalBackdrop.addEventListener('click', closePrivacyModal);
-
-  // Terms of Service Modal Controls
-  const termsModal = document.getElementById('termsModal');
-  const termsModalBackdrop = document.getElementById('termsModalBackdrop');
-  const openTermsBtn = document.getElementById('openTermsBtn');
-  const closeTermsModalBtn = document.getElementById('closeTermsModalBtn');
-  const closeTermsModalFooterBtn = document.getElementById('closeTermsModalFooterBtn');
-
-  function openTermsModal() {
-    if (termsModal) termsModal.classList.add('active');
-    if (termsModalBackdrop) termsModalBackdrop.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeTermsModal() {
-    if (termsModal) termsModal.classList.remove('active');
-    if (termsModalBackdrop) termsModalBackdrop.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  if (openTermsBtn) openTermsBtn.addEventListener('click', openTermsModal);
-  if (closeTermsModalBtn) closeTermsModalBtn.addEventListener('click', closeTermsModal);
-  if (closeTermsModalFooterBtn) closeTermsModalFooterBtn.addEventListener('click', closeTermsModal);
-  if (termsModalBackdrop) termsModalBackdrop.addEventListener('click', closeTermsModal);
-
-  // Cookie Settings Modal Controls
-  const cookieSettingsModal = document.getElementById('cookieSettingsModal');
-  const cookieSettingsModalBackdrop = document.getElementById('cookieSettingsModalBackdrop');
-  const closeCookieSettingsModalBtn = document.getElementById('closeCookieSettingsModalBtn');
-  const saveCookieSettingsBtn = document.getElementById('saveCookieSettingsBtn');
-  const acceptAllCookieSettingsBtn = document.getElementById('acceptAllCookieSettingsBtn');
-
-  function openCookieSettingsModal() {
-    if (cookieSettingsModal) cookieSettingsModal.classList.add('active');
-    if (cookieSettingsModalBackdrop) cookieSettingsModalBackdrop.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeCookieSettingsModal() {
-    if (cookieSettingsModal) cookieSettingsModal.classList.remove('active');
-    if (cookieSettingsModalBackdrop) cookieSettingsModalBackdrop.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  if (openCookieSettingsBtn) {
-    openCookieSettingsBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openCookieSettingsModal();
-    });
-  }
-
-  if (closeCookieSettingsModalBtn) closeCookieSettingsModalBtn.addEventListener('click', closeCookieSettingsModal);
-  if (cookieSettingsModalBackdrop) cookieSettingsModalBackdrop.addEventListener('click', closeCookieSettingsModal);
-
-  if (saveCookieSettingsBtn) {
-    saveCookieSettingsBtn.addEventListener('click', () => {
-      const perf = document.getElementById('prefPerfCookies')?.checked ?? true;
-      const analytics = document.getElementById('prefAnalyticsCookies')?.checked ?? true;
-      localStorage.setItem('weblitex_cookie_prefs', JSON.stringify({ necessary: true, performance: perf, analytics: analytics }));
-      closeCookieSettingsModal();
-    });
-  }
-
-  if (acceptAllCookieSettingsBtn) {
-    acceptAllCookieSettingsBtn.addEventListener('click', () => {
-      const perfInput = document.getElementById('prefPerfCookies');
-      const analyticsInput = document.getElementById('prefAnalyticsCookies');
-      if (perfInput) perfInput.checked = true;
-      if (analyticsInput) analyticsInput.checked = true;
-      localStorage.setItem('weblitex_cookie_prefs', JSON.stringify({ necessary: true, performance: true, analytics: true }));
-      closeCookieSettingsModal();
-    });
-  }
-
-  // Global ESC key to close any active modal
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closePrivacyModal();
-      closeTermsModal();
-      closeCookieSettingsModal();
-    }
-  });
-
-  // ============================================================
-  // 9. Smooth Scrolling Animation & Easing Effect for All Links
-  // ============================================================
-  function animatedSmoothScroll(targetY, duration = 750) {
-    const startY = window.pageYOffset || document.documentElement.scrollTop;
-    const distance = targetY - startY;
-    if (Math.abs(distance) < 5) return;
-
-    let startTime = null;
-
-    // Cubic easeInOut curve for a fluid, luxurious scrolling feel
-    function easeInOutCubic(t, b, c, d) {
-      t /= d / 2;
-      if (t < 1) return (c / 2) * t * t * t + b;
-      t -= 2;
-      return (c / 2) * (t * t * t + 2) + b;
-    }
-
-    function step(timestamp) {
-      if (!startTime) startTime = timestamp;
-      const progress = timestamp - startTime;
-      const currentPos = easeInOutCubic(Math.min(progress, duration), startY, distance, duration);
-      window.scrollTo(0, currentPos);
-
-      if (progress < duration) {
-        requestAnimationFrame(step);
       } else {
-        window.scrollTo(0, targetY);
-      }
-    }
-
-    requestAnimationFrame(step);
-  }
-
-  function handleAnchorSmoothScroll(e) {
-    const anchor = e.currentTarget;
-    const href = anchor.getAttribute('href');
-    if (!href || href === '#' || href === 'javascript:void(0)') return;
-
-    // Determine if anchor target is on the current page
-    let targetId = '';
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-
-    if (href.startsWith('#')) {
-      targetId = href.substring(1);
-    } else if (href.includes('#')) {
-      const parts = href.split('#');
-      const linkPath = parts[0].split('/').pop() || 'index.html';
-      if (linkPath === currentPath || (linkPath === '' && currentPath === 'index.html') || (linkPath === 'index.html' && currentPath === '')) {
-        targetId = parts[1];
-      }
-    }
-
-    if (targetId) {
-      let targetEl = document.getElementById(targetId);
-      if (!targetEl && (targetId.toLowerCase() === 'home' || targetId.toLowerCase() === 'top')) {
-        targetEl = document.body;
-      }
-
-      if (targetEl) {
-        e.preventDefault();
-
-        // Close mobile drawer if active
-        if (menuToggle && mobileMenu && mobileMenu.classList.contains('active')) {
-          menuToggle.classList.remove('active');
-          mobileMenu.classList.remove('active');
-        }
-
-        // Calculate target coordinate with sticky navbar offset + extra comfort margin
-        const navEl = document.getElementById('navContainer') || document.querySelector('.navbar');
-        const navOffset = navEl ? navEl.offsetHeight : 80;
-        const targetRect = targetEl.getBoundingClientRect();
-        const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
-        const destinationY = targetId.toLowerCase() === 'home' ? 0 : Math.max(0, targetRect.top + currentScrollY - navOffset - 15);
-
-        animatedSmoothScroll(destinationY, 700);
-
-        // Update URL hash cleanly
-        if (history.pushState) {
-          history.pushState(null, null, '#' + targetId);
+        re = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b(?:function|const|let|var|return|window)\b)|(\b\d+\b)|([A-Za-z_$][\w$]*)|(\s+)|([^\s\w]+)/g;
+        while ((m = re.exec(src))) {
+          if (m.index > last) push('pln', src.slice(last, m.index));
+          if (m[1]) push('com', m[1]);
+          else if (m[2]) push('str', m[2]);
+          else if (m[3]) push('kw', m[3]);
+          else if (m[4]) push('num', m[4]);
+          else if (m[5]) push('pln', m[5]);
+          else if (m[6]) push('pln', m[6]);
+          else if (m[7]) push('pun', m[7]);
+          last = re.lastIndex;
         }
       }
+      if (last < src.length) push('pln', src.slice(last));
+      return tokens;
+    };
+
+    var render = function (tokens, n) {
+      var out = '';
+      var left = n;
+      for (var i = 0; i < tokens.length && left > 0; i++) {
+        var take = tokens[i].s.slice(0, left);
+        out += '<span class="tk-' + tokens[i].c + '">' + esc(take) + '</span>';
+        left -= take.length;
+      }
+      return out;
+    };
+
+    var idx = 0;
+    var typed = 0;
+    var tokens = tokenize(snippets[0].src, snippets[0].lang);
+    var total = snippets[0].src.length;
+    var typeTimer = null;
+    var inView = true;
+
+    var typeStep = function () {
+      if (!inView || document.hidden) { typeTimer = setTimeout(typeStep, 400); return; }
+      if (typed < total) {
+        typed += 1;
+        codeText.innerHTML = render(tokens, typed);
+        typeTimer = setTimeout(typeStep, 18 + Math.random() * 30);
+      } else {
+        typeTimer = setTimeout(eraseStep, 2200);
+      }
+    };
+    var eraseStep = function () {
+      if (!inView || document.hidden) { typeTimer = setTimeout(eraseStep, 400); return; }
+      if (typed > 0) {
+        typed = Math.max(0, typed - 4);
+        codeText.innerHTML = render(tokens, typed);
+        typeTimer = setTimeout(eraseStep, 14);
+      } else {
+        idx = (idx + 1) % snippets.length;
+        tokens = tokenize(snippets[idx].src, snippets[idx].lang);
+        total = snippets[idx].src.length;
+        codeTab.textContent = snippets[idx].tab;
+        typeTimer = setTimeout(typeStep, 450);
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+      }, { threshold: 0.1 }).observe(codeWindow);
+    }
+    if (reduceMotion) {
+      codeText.innerHTML = render(tokens, total);
+    } else {
+      typeStep();
     }
   }
 
-  // Bind smooth scrolling to all anchor links
-  document.querySelectorAll('a[href*="#"]').forEach(anchor => {
-    anchor.addEventListener('click', handleAnchorSmoothScroll);
-  });
-
-  // Handle direct navigation with hash on page load
-  if (window.location.hash) {
-    const rawHash = window.location.hash.substring(1);
-    setTimeout(() => {
-      const targetOnLoad = document.getElementById(rawHash);
-      if (targetOnLoad) {
-        const navEl = document.getElementById('navContainer') || document.querySelector('.navbar');
-        const navOffset = navEl ? navEl.offsetHeight : 80;
-        const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
-        const destY = Math.max(0, targetOnLoad.getBoundingClientRect().top + currentScrollY - navOffset - 15);
-        animatedSmoothScroll(destY, 650);
-      }
-    }, 150);
+  // ---------- Service cards: soft glow follows the cursor inside the card ----------
+  var cards = document.querySelectorAll('.card');
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (finePointer && !reduceMotion) {
+    cards.forEach(function (card) {
+      var glow = card.querySelector('.card-glow');
+      if (!glow) return;
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        glow.style.transform = 'translate(' + (e.clientX - r.left - 110) + 'px,' + (e.clientY - r.top - 110) + 'px)';
+      });
+    });
   }
-});
+
+  // ---------- Process connectors: the travelling dots start once the steps scroll into view ----------
+  var stepsWrap = document.querySelector('.steps-wrap');
+  if (stepsWrap) {
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      var so2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); so2.unobserve(e.target); }
+        });
+      }, { threshold: 0.3 });
+      so2.observe(stepsWrap);
+    } else {
+      stepsWrap.classList.add('in');
+    }
+  }
+
+  // ---------- Project form: sends via WhatsApp (wa.me prefilled message).
+  // Validates locally, then opens WhatsApp in a new tab and shows the
+  // in-form success note. (The email version is saved in
+  // form-email--go-live.html for go-live on weblitex.com.)
+  var form = document.getElementById('projectForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      [form.elements.name, form.elements.phone, form.elements.need].forEach(function (f) {
+        var valid = f.value.trim() !== '';
+        f.classList.toggle('invalid', !valid);
+        if (!valid) ok = false;
+      });
+      if (!ok) return;
+      var lines = [
+        'New project enquiry — Weblitex',
+        'Name: ' + form.elements.name.value.trim(),
+        'WhatsApp: ' + form.elements.phone.value.trim(),
+        'Service: ' + form.elements.need.value
+      ];
+      var details = form.elements.message.value.trim();
+      if (details) lines.push('Details: ' + details);
+      window.open('https://wa.me/923122412719?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      var success = document.getElementById('formSuccess');
+      if (success) {
+        success.hidden = false;
+        success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+    });
+    form.querySelectorAll('input, select, textarea').forEach(function (f) {
+      f.addEventListener('input', function () { f.classList.remove('invalid'); });
+    });
+  }
+
+  // ---------- Footer: Privacy Policy modal + squircle back-to-top ----------
+  var privacyBtn = document.getElementById('privacyBtn');
+  var privacyModal = document.getElementById('privacyModal');
+  var setPrivacy = function (open) {
+    if (!privacyModal) return;
+    privacyModal.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { var c = privacyModal.querySelector('.privacy-close'); if (c) c.focus(); }
+    else if (privacyBtn) privacyBtn.focus();
+  };
+  if (privacyBtn && privacyModal) {
+    privacyBtn.addEventListener('click', function () { setPrivacy(true); });
+    privacyModal.querySelectorAll('[data-close-privacy]').forEach(function (el) {
+      el.addEventListener('click', function () { setPrivacy(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !privacyModal.hidden) setPrivacy(false);
+    });
+  }
+  var toTopBtn = document.getElementById('toTopBtn');
+  if (toTopBtn) {
+    // Floating squircle button: fades/slides in once the page is scrolled
+    // past roughly one viewport, hides again near the top. While hidden it
+    // is out of the tab order (visibility:hidden + pointer-events:none in CSS).
+    var toggleToTop = function () {
+      toTopBtn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.9);
+    };
+    window.addEventListener('scroll', toggleToTop, { passive: true });
+    toggleToTop();
+    toTopBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+})();
