@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
@@ -8,6 +9,30 @@
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://weblitex.com/assets/weblitex-banner.jpg</image:loc>
+      <image:title>Weblitex — Web Development Agency Umerkot</image:title>
+      <image:caption>Weblitex — Web Development Agency Umerkot</image:caption>
+      <image:geo_location>Umerkot, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://weblitex.com/assets/weblitex-poster.jpg</image:loc>
+      <image:title>Weblitex website design services poster</image:title>
+      <image:caption>Weblitex website design services poster</image:caption>
+      <image:geo_location>Umerkot, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://weblitex.com/logo-transparent.png</image:loc>
+      <image:title>Weblitex logo</image:title>
+      <image:caption>Weblitex logo</image:caption>
+      <image:geo_location>Umerkot, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://weblitex.com/assets/og-image.png</image:loc>
+      <image:title>Weblitex — Best Web Development Agency in Umerkot, Pakistan</image:title>
+      <image:caption>Weblitex — Best Web Development Agency in Umerkot, Pakistan</image:caption>
+      <image:geo_location>Umerkot, Sindh, Pakistan</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://weblitex.com/services.html</loc>
