@@ -2,4 +2,4 @@ Contact: mailto:rizwanrahi286@gmail.com
 Expires: 2027-12-09T00:00:00.000Z
 Preferred-Languages: en, ur
 Canonical: https://weblitex.com/.well-known/security.txt
-Policy: https://weblitex.com/copyright.html
+Policy: https://weblitex.com/copyright

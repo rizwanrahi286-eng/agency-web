@@ -2,7 +2,7 @@
 # Umerkot's 1st Premier Web Development Services Agency
 # Copyright (c) 2026 Weblitex. All rights reserved.
 # Content, design and code on this site may not be copied or
-# duplicated, including by AI tools. See https://weblitex.com/copyright.html
+# duplicated, including by AI tools. See https://weblitex.com/copyright
 
 User-agent: *
 Allow: /
