@@ -1,0 +1,4 @@
+# GitHub Pages / Jekyll: serve the .well-known directory
+# (security.txt). Without this, dot-directories are excluded.
+include:
+  - .well-known
