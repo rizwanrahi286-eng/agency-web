@@ -372,3 +372,107 @@
   s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* Selected work: one auto-scrolling row, left to right, infinite.
+   Cards are cloned twice so the loop wraps seamlessly. Auto-scroll pauses
+   on hover, keyboard focus, touch, wheel and drag, then resumes after a
+   short idle delay. Manual scroll/drag works at any time. */
+(function () {
+  'use strict';
+  var scroller = document.getElementById('workScroll');
+  var track = document.getElementById('workTrack');
+  if (!scroller || !track) return;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var originals = Array.prototype.slice.call(track.children);
+  if (!originals.length) return;
+  for (var copy = 0; copy < 2; copy++) {
+    originals.forEach(function (card) {
+      var clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+      track.appendChild(clone);
+    });
+  }
+
+  var setWidth = 0;
+  function measure() {
+    var firstClone = track.children[originals.length];
+    setWidth = firstClone.offsetLeft - originals[0].offsetLeft;
+  }
+  measure();
+  scroller.scrollLeft = setWidth; /* start on the middle set: wrap room both ways */
+
+  function wrap() {
+    if (!setWidth) return;
+    if (scroller.scrollLeft < setWidth * 0.5) scroller.scrollLeft += setWidth;
+    else if (scroller.scrollLeft > setWidth * 1.5) scroller.scrollLeft -= setWidth;
+  }
+  scroller.addEventListener('scroll', wrap, { passive: true });
+  window.addEventListener('resize', function () {
+    var ratio = setWidth ? scroller.scrollLeft / setWidth : 1;
+    measure();
+    scroller.scrollLeft = ratio * setWidth;
+  });
+
+  /* Pause / resume */
+  var paused = false, resumeTimer = null, inView = false;
+  function pause() { paused = true; if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; } }
+  function resumeSoon(delay) {
+    if (resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(function () { paused = false; }, delay || 2500);
+  }
+  scroller.addEventListener('mouseenter', pause);
+  scroller.addEventListener('mouseleave', function () { resumeSoon(600); });
+  scroller.addEventListener('focusin', pause);
+  scroller.addEventListener('focusout', function () { resumeSoon(1200); });
+  scroller.addEventListener('wheel', function () { pause(); resumeSoon(2500); }, { passive: true });
+  scroller.addEventListener('touchstart', pause, { passive: true });
+  scroller.addEventListener('touchend', function () { resumeSoon(3000); }, { passive: true });
+
+  /* Drag to scroll (mouse) */
+  var dragging = false, dragMoved = false, startX = 0, startScroll = 0;
+  scroller.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    dragging = true; dragMoved = false;
+    startX = e.clientX; startScroll = scroller.scrollLeft;
+    pause();
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) { dragMoved = true; scroller.classList.add('dragging'); }
+    if (dragMoved) scroller.scrollLeft = startScroll - dx;
+  });
+  window.addEventListener('pointerup', function () {
+    if (!dragging) return;
+    dragging = false;
+    scroller.classList.remove('dragging');
+    resumeSoon(2500);
+  });
+  scroller.addEventListener('click', function (e) {
+    if (dragMoved) { e.preventDefault(); e.stopPropagation(); dragMoved = false; }
+  }, true);
+  scroller.querySelectorAll('img').forEach(function (img) { img.draggable = false; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+    }, { threshold: 0.05 }).observe(scroller);
+  } else { inView = true; }
+
+  if (reduceMotion) return; /* manual scroll only */
+  var SPEED = 42; /* px per second, gentle */
+  var last = null;
+  function tick(now) {
+    if (last === null) last = now;
+    var dt = Math.min(now - last, 100) / 1000;
+    last = now;
+    if (!paused && inView && !document.hidden) {
+      scroller.scrollLeft -= SPEED * dt; /* content drifts left -> right */
+      wrap();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();

@@ -757,8 +757,34 @@ section { padding: 96px 0; }
 }
 .to-top-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 /* Slim custom up-arrow: a fine stem with a tapered head, drawn in SVG. */
-.to-top-arrow { width: 22px; height: 22px; transition: transform .25s ease; }
+.to-top-arrow { width: 22px; height: 22px; transition: transform .2s ease; }
 .to-top-btn:hover .to-top-arrow { transform: translateY(-3px); }
+/* ---------- Floating WhatsApp button: bottom-left, always visible ----------
+   The site's main conversion is a WhatsApp chat, but until now WhatsApp
+   only appeared in the header/footer/contact sections. This pill sits
+   opposite the back-to-top button so a visitor can start a chat from
+   any scroll position. Brand cyan, navy text, WhatsApp glyph. */
+.wa-float {
+  position: fixed; left: 24px; bottom: 24px; z-index: 56;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 52px; padding: 14px 20px; border-radius: 11px;
+  background: var(--cyan-btn); color: var(--navy);
+  font-family: var(--display); font-weight: 600; font-size: 15px; line-height: 1;
+  border: 1px solid rgba(255,255,255,.45); cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0,159,194,.38);
+  transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.wa-float:hover {
+  background: var(--cyan); transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(13,223,253,.45), 0 0 0 6px rgba(13,223,253,.14);
+}
+.wa-float:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.wa-float .ic { width: 22px; height: 22px; }
+@media (max-width: 560px) {
+  .wa-float { left: 16px; bottom: 16px; padding: 12px 16px; font-size: 14px; }
+  .wa-float span { display: none; }
+  .wa-float .ic { width: 24px; height: 24px; }
+}
 /* Privacy modal (real page-style dialog, not a toggle line) */
 .privacy-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .privacy-modal[hidden] { display: none; }
@@ -897,4 +923,80 @@ section { padding: 96px 0; }
   .work-title strong { font-size: 18px; }
   .stats-rows strong { font-size: 15px; }
   .contact-tile { padding: 20px; }
+}
+
+/* ---------- Proof / reviews marquee ---------- */
+.proof { background: var(--navy); overflow: hidden; }
+.proof .sec-no { color: var(--cyan); }
+.proof .sec-head h2 { color: #fff; }
+.proof .sec-head h2 em { color: var(--cyan); }
+.proof .sec-head p { color: #b8c6d4; }
+.proof-row { overflow: hidden; margin-bottom: 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.proof-track { display: flex; gap: 22px; width: max-content; padding: 4px 0; }
+.proof-ltr .proof-track { animation: proof-ltr 46s linear infinite; }
+.proof-rtl .proof-track { animation: proof-rtl 46s linear infinite; }
+.proof-row:hover .proof-track { animation-play-state: paused; }
+@keyframes proof-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes proof-rtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.proof-card { flex: none; width: 340px; background: var(--navy-2);
+  border: 1px solid rgba(0,200,240,.22); border-radius: 16px; padding: 24px;
+  transition: border-color .25s ease, transform .25s ease; }
+.proof-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+.proof-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.proof-ava { flex: none; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--cyan); color: var(--navy); display: grid; place-items: center;
+  font-family: var(--display); font-weight: 800; font-size: 16px; }
+.proof-head strong { display: block; color: #fff; font-family: var(--display); font-size: 17px; line-height: 1.25; }
+.proof-head small { color: var(--cyan); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; }
+.proof-card p { color: #c9d6e2; font-size: 15px; line-height: 1.6; min-height: 72px; }
+.proof-check { display: inline-block; margin-top: 14px; color: var(--cyan);
+  font-size: 13px; font-weight: 700; letter-spacing: .03em; }
+.proof-check::before { content: "\2713  "; }
+.proof-cta { text-align: center; margin-top: 34px; }
+@media (max-width: 640px) {
+  .proof-card { width: 282px; padding: 20px; }
+  .proof-card p { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proof-ltr .proof-track, .proof-rtl .proof-track { animation: none; }
+  .proof-row { overflow-x: auto; }
+}
+
+/* ---------- Work: single auto-scrolling row (left to right) ---------- */
+/* All projects in ONE horizontal line, however many there are. The row
+   auto-scrolls left-to-right in an infinite loop (script.js), pauses on
+   hover/focus/drag so a visitor can review a project, and can also be
+   scrolled or dragged manually. No scroll buttons, no visible scrollbar. */
+.work { overflow: hidden; }
+.work-scroll {
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -ms-overflow-style: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.work-scroll::-webkit-scrollbar { display: none; }
+.work-scroll.dragging { cursor: grabbing; }
+.work-scroll.dragging a { pointer-events: none; }
+.work-track {
+  display: flex; gap: 26px; width: max-content;
+  padding: 14px 26px 22px; align-items: stretch;
+}
+.work-track .work-card { flex: none; width: 380px; display: flex; }
+.work-track .work-card > a { flex: 1; display: flex; flex-direction: column; }
+.work-track .work-body { flex: 1; display: flex; flex-direction: column; }
+.work-track .work-link { margin-top: auto; padding-top: 12px; }
+.work-track .work-cta a { height: auto; }
+.work-hint {
+  text-align: center; color: var(--muted); font-size: 13.5px;
+  letter-spacing: .04em; margin-top: 2px;
+}
+@media (max-width: 640px) {
+  .work-track { gap: 18px; padding: 10px 18px 18px; }
+  .work-track .work-card { width: min(300px, 82vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-scroll { cursor: default; }
 }
