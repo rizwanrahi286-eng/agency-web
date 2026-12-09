@@ -151,7 +151,7 @@
 </script>
 <link rel="icon" href="assets/logo-w.png" type="image/png">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css?v=20261209b">
+<link rel="stylesheet" href="styles.css?v=20261209c">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -668,7 +668,11 @@
             <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#fa-clock"/></svg> Mon&ndash;Sat 9:00&ndash;19:00, Sun Closed</li>
           </ul>
         </div>
-        <form class="project-form reveal" id="projectForm">
+        <form class="project-form reveal" id="projectForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="d4dbe24f-6f0c-48e0-9873-6b7aa1e8099f">
+          <input type="hidden" name="subject" value="New enquiry from weblitex.com">
+          <input type="hidden" name="from_name" value="Weblitex Website">
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
           <div class="field">
             <label for="fName">Your name</label>
             <input id="fName" name="name" type="text" placeholder="e.g. Ahmed Khan" required autocomplete="name">
@@ -697,7 +701,7 @@
           <button class="btn btn-cyan" type="submit">Send my project <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#fa-arrow-right"/></svg></button>
           <p class="form-note">We reply within one working day. No spam, no obligation.</p>
           <p class="form-alt">Prefer WhatsApp? <a href="https://wa.me/923122412719" target="_blank" rel="noopener">Message us on WhatsApp &rarr;</a></p>
-          <p class="form-success" id="formSuccess" hidden>WhatsApp has opened with your message &mdash; press Send in WhatsApp to deliver it to us. We will reply within one working day.</p>
+          <p class="form-success" id="formSuccess" hidden role="status"></p>
         </form>
       </div>
       <div class="contact-tiles reveal">
@@ -784,6 +788,6 @@
   </div>
 </div>
 
-<script src="script.js?v=20261209b"></script>
+<script src="script.js?v=20261209c"></script>
 </body>
 </html>

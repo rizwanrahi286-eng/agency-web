@@ -295,10 +295,9 @@
     }
   }
 
-  // ---------- Project form: sends via WhatsApp (wa.me prefilled message).
-  // Validates locally, then opens WhatsApp in a new tab and shows the
-  // in-form success note. (The email version is saved in
-  // form-email--go-live.html for go-live on weblitex.com.)
+  // ---------- Project form: sends by email via Web3Forms.
+  // Validates locally, POSTs to api.web3forms.com, shows success/error
+  // in the page without leaving the site. WhatsApp stays as alternative.
   var form = document.getElementById('projectForm');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -310,20 +309,41 @@
         if (!valid) ok = false;
       });
       if (!ok) return;
-      var lines = [
-        'New project enquiry — Weblitex',
-        'Name: ' + form.elements.name.value.trim(),
-        'WhatsApp: ' + form.elements.phone.value.trim(),
-        'Service: ' + form.elements.need.value
-      ];
-      var details = form.elements.message.value.trim();
-      if (details) lines.push('Details: ' + details);
-      window.open('https://wa.me/923122412719?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      var btn = form.querySelector('button[type="submit"]');
       var success = document.getElementById('formSuccess');
-      if (success) {
-        success.hidden = false;
-        success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-      }
+      var showMsg = function (msg) {
+        if (success) {
+          success.textContent = msg;
+          success.hidden = false;
+          success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        }
+      };
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Sending\u2026'; }
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: form.elements.access_key.value,
+          subject: 'New enquiry from weblitex.com',
+          from_name: 'Weblitex Website',
+          name: form.elements.name.value.trim(),
+          phone: form.elements.phone.value.trim(),
+          need: form.elements.need.value,
+          message: form.elements.message.value.trim(),
+          botcheck: form.elements.botcheck.checked
+        })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        if (data.success) {
+          form.reset();
+          showMsg('Thank you! Your message has been sent. We will reply within one working day.');
+        } else {
+          showMsg('Sorry, your message could not be sent. Please try WhatsApp instead \u2014 the link is just above.');
+        }
+      }).catch(function () {
+        showMsg('Sorry, your message could not be sent. Please check your internet, or use WhatsApp instead.');
+      }).finally(function () {
+        if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.label; }
+      });
     });
     form.querySelectorAll('input, select, textarea').forEach(function (f) {
       f.addEventListener('input', function () { f.classList.remove('invalid'); });
@@ -368,7 +388,7 @@
 /* Content protection (images/logo/text) — see protect.js */
 (function () {
   var s = document.createElement('script');
-  s.src = 'protect.js?v=20261209b';
+  s.src = 'protect.js?v=20261209c';
   s.defer = true;
   document.head.appendChild(s);
 })();
