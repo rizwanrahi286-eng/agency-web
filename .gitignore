@@ -1,2 +1,8 @@
 agency/
 agency-web/
+
+# Internal agency files — never deploy
+AGENCY-MISSION.md
+AGENCY-GROWTH-PLAN.md
+REVIEWS-ASK-KIT.md
+ai-assistant-project-*.png

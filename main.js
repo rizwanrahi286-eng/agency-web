@@ -51,3 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 });
+
+/* Content protection (images/logo/text) — see protect.js */
+(function () {
+  var s = document.createElement('script');
+  s.src = 'protect.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();

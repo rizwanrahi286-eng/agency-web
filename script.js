@@ -364,3 +364,11 @@
     });
   }
 })();
+
+/* Content protection (images/logo/text) — see protect.js */
+(function () {
+  var s = document.createElement('script');
+  s.src = 'protect.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
