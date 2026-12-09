@@ -759,32 +759,6 @@ section { padding: 96px 0; }
 /* Slim custom up-arrow: a fine stem with a tapered head, drawn in SVG. */
 .to-top-arrow { width: 22px; height: 22px; transition: transform .2s ease; }
 .to-top-btn:hover .to-top-arrow { transform: translateY(-3px); }
-/* ---------- Floating WhatsApp button: bottom-left, always visible ----------
-   The site's main conversion is a WhatsApp chat, but until now WhatsApp
-   only appeared in the header/footer/contact sections. This pill sits
-   opposite the back-to-top button so a visitor can start a chat from
-   any scroll position. Brand cyan, navy text, WhatsApp glyph. */
-.wa-float {
-  position: fixed; left: 24px; bottom: 24px; z-index: 56;
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 52px; padding: 14px 20px; border-radius: 11px;
-  background: var(--cyan-btn); color: var(--navy);
-  font-family: var(--display); font-weight: 600; font-size: 15px; line-height: 1;
-  border: 1px solid rgba(255,255,255,.45); cursor: pointer;
-  box-shadow: 0 10px 26px rgba(0,159,194,.38);
-  transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
-}
-.wa-float:hover {
-  background: var(--cyan); transform: translateY(-3px);
-  box-shadow: 0 16px 34px rgba(13,223,253,.45), 0 0 0 6px rgba(13,223,253,.14);
-}
-.wa-float:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
-.wa-float .ic { width: 22px; height: 22px; }
-@media (max-width: 560px) {
-  .wa-float { left: 16px; bottom: 16px; padding: 12px 16px; font-size: 14px; }
-  .wa-float span { display: none; }
-  .wa-float .ic { width: 24px; height: 24px; }
-}
 /* Privacy modal (real page-style dialog, not a toggle line) */
 .privacy-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .privacy-modal[hidden] { display: none; }

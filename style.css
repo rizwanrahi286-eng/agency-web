@@ -4491,70 +4491,6 @@ body {
   color: #FFFFFF;
 }
 
-/* 12. WhatsApp Floating Sticky Button (B10) */
-.whatsapp-float-btn {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  width: 58px;
-  height: 58px;
-  background: #25D366;
-  border-radius: 50%;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  text-decoration: none;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-}
-
-.whatsapp-float-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.65);
-}
-
-.whatsapp-float-btn svg {
-  width: 32px;
-  height: 32px;
-  fill: #FFFFFF;
-}
-
-.whatsapp-float-pulse {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #25D366;
-  animation: waPulse 2s infinite ease-out;
-  z-index: -1;
-}
-
-@keyframes waPulse {
-  0% { transform: scale(1); opacity: 0.7; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
-.whatsapp-tooltip {
-  position: absolute;
-  right: 68px;
-  background: #0A0F1D;
-  color: #FFFFFF;
-  border: 1px solid rgba(37, 211, 102, 0.4);
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(10px);
-  transition: all 0.25s ease;
-}
-
-.whatsapp-float-btn:hover .whatsapp-tooltip {
-  opacity: 1;
-  transform: translateX(0);
-}
 
 /* 13. Motion & Scroll-Reveal Engine (B13) */
 .reveal {
@@ -4575,9 +4511,6 @@ body {
     transition: none !important;
   }
   .floating-card {
-    animation: none !important;
-  }
-  .whatsapp-float-pulse {
     animation: none !important;
   }
 }
@@ -4641,12 +4574,6 @@ body {
   .project-card {
     flex: 0 0 300px;
     max-width: 300px;
-  }
-  .whatsapp-float-btn {
-    bottom: 20px;
-    right: 20px;
-    width: 52px;
-    height: 52px;
   }
 }
 
