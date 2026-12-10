@@ -12,15 +12,29 @@ Disallow: /admin.html
 Disallow: /login.html
 Disallow: /portal.html
 
+# --- AI search / citation bots: ALLOWED (AEO) ---
+# These fetch pages to cite Weblitex in AI search answers.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
 # --- AI training / scraping crawlers: NOT allowed ---
 # Search engines (Googlebot, Bingbot) remain allowed above for SEO.
 User-agent: GPTBot
-Disallow: /
-
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: OAI-SearchBot
 Disallow: /
 
 User-agent: ClaudeBot
@@ -29,19 +43,10 @@ Disallow: /
 User-agent: anthropic-ai
 Disallow: /
 
-User-agent: Claude-Web
-Disallow: /
-
 User-agent: CCBot
 Disallow: /
 
 User-agent: Google-Extended
-Disallow: /
-
-User-agent: PerplexityBot
-Disallow: /
-
-User-agent: Perplexity-User
 Disallow: /
 
 User-agent: Bytespider
