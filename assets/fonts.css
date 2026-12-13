@@ -1,6 +1,14 @@
 /* Self-hosted fonts (no Google Fonts CDN).
-   Display: Sora (600/700/800) — modern geometric, clean headlines.
+   Display/headings: Plus Jakarta Sans (variable 200-800) — bold tech-category headlines.
+   Sora kept for legacy pages.
    Body: Inter (400/500/600/700) — clean, highly readable. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../fonts/plus-jakarta-sans.woff2') format('woff2');
+}
 @font-face {
   font-family: 'Sora';
   font-style: normal;
