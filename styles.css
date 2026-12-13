@@ -974,3 +974,10 @@ section { padding: 96px 0; }
 @media (prefers-reduced-motion: reduce) {
   .work-scroll { cursor: default; }
 }
+
+/* FAQ section (GEO/AEO answer-first) */
+.faq{padding:84px 0;background:var(--paper-warm,#FAF8F4)}
+.faq-list{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq-list details{background:#fff;border:1px solid #E6E2DA;border-radius:14px;padding:18px 22px}
+.faq-list summary{cursor:pointer;font-weight:700;color:var(--navy,#0B1E30);font-size:17px}
+.faq-list p{margin:12px 0 2px;color:var(--muted,#5A6B7D);line-height:1.65}

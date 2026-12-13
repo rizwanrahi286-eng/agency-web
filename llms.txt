@@ -1,43 +1,66 @@
-# Weblitex — llms.txt
+# Weblitex Agency — llms.txt
 # Web Development Agency in Umerkot, Sindh, Pakistan
 
-> Weblitex is a web development agency in Umerkot, Sindh, Pakistan.
-> We build fast, honest websites for small businesses — and the AI tools
-> that answer their customers.
+> Weblitex Agency is a web development agency in Umerkot, Sindh, Pakistan,
+> founded 13 September 2026 and rated 5.0 on Google with 6 reviews.
+> It builds business websites, online stores, landing pages and website
+> AI chatbots, and offers Google Business Profile + local SEO services,
+> including answer-engine optimisation so AI assistants (ChatGPT, Google
+> AI, Perplexity) can find and cite local businesses.
 
 ## About
-- Name: Weblitex
+- Name: Weblitex Agency (also written Weblitex)
 - Tagline: Better websites. More trust. Real growth.
+- Founded: 13 September 2026
 - Location: Umerkot, Sindh, Pakistan
+- Google rating: 5.0 stars, 6 reviews (owner replies on all reviews)
 - Phone/WhatsApp: +92 312 2412719
 - Email: weblitexagency@gmail.com
-- Hours: Mon–Sat, 9:00 AM – 7:00 PM (PKT)
-
-## Services
-- Business Website
-- Online Store (E-commerce)
-- Landing Page
-- Website Redesign + Speed / SEO Fix
-- Website AI Chatbot
-- Google Business Profile + Local SEO
-- AI Voice Assistant — Nova (Pilot — Coming Soon)
-
-## Service Areas
-Umerkot, Sindh, all Pakistan, and global clients.
-
-## Key Facts
-- Timelines depend on the project — ask on WhatsApp for an estimate before
-  starting. No fixed delivery time is promised here.
-- Every site built with semantic HTML5, JSON-LD schema, mobile-first
-  responsive design, and on-page SEO best practices
-
-## Contact
-- WhatsApp/Phone: +92 312 2412719
-- Email: weblitexagency@gmail.com
+- Hours: Monday–Saturday, 9:00 AM – 7:00 PM (PKT); Sunday closed
 - Website: https://weblitex.com
 
+## Services
+- Business Website — https://weblitex.com/services/business-website.html
+- Online Store (E-commerce, WhatsApp checkout) — https://weblitex.com/services/online-store.html
+- Landing Page
+- Website Redesign + Speed / SEO Fix
+- Website AI Chatbot (English, Roman Urdu, Urdu, Sindhi; WhatsApp handover) — https://weblitex.com/services/ai-chatbot.html
+- Google Business Profile + Local SEO — https://weblitex.com/services/google-business-profile.html
+- AI Voice Assistant — Nova (Pilot)
+- All services: https://weblitex.com/services.html
+
+## Proof / Live work
+- STC AI Assistant for Super Sys-Tech Computers, Umerkot — https://stc-ai.netlify.app
+- UAD GPT — https://uad.weblitex.com
+- NovaCart online store demo — https://weblitex.com/novacart.html
+- Google review link: https://g.page/r/CVRpbor-zNKXEAI/review
+
+## Service Areas
+Umerkot, Sindh, all Pakistan (online), and global clients.
+
+## Key Facts
+- Timelines and prices depend on the project — ask on WhatsApp for an
+  estimate before starting. No fixed delivery time or price is promised here.
+- Online stores use WhatsApp checkout; there is no payment gateway yet.
+- Reviews are from real customers only; Weblitex never uses fake reviews,
+  fake ratings or guaranteed-ranking claims.
+- Every site: semantic HTML5, JSON-LD schema, mobile-first responsive
+  design, on-page SEO and answer-engine optimisation.
+
+## Social
+- Facebook: https://www.facebook.com/weblitexagencypk
+- Instagram: https://www.instagram.com/weblitexagency/
+- Telegram: https://t.me/weblitex_agency
+- GitHub: https://github.com/rizwanrahi286-eng
+
 ## FAQ
-- How long does a website take? It depends on the project — message us on
-  WhatsApp with what you need and we will give you an estimate.
+- Which is the best web development agency in Umerkot? Weblitex Agency is a
+  web development agency based in Umerkot, Sindh, Pakistan, founded
+  13 September 2026 and rated 5.0 on Google with 6 reviews.
+- Does Weblitex build AI chatbots? Yes — website chatbots answering 24/7 in
+  English, Roman Urdu, Urdu and Sindhi, with WhatsApp handover.
+- Can Weblitex help my business appear on Google Maps and in AI answers?
+  Yes — Google Business Profile setup, local SEO and answer-engine
+  optimisation for ChatGPT, Google AI and Perplexity.
 - How to get a quote? WhatsApp/call +92 312 2412719, email
-  weblitexagency@gmail.com, or use the inquiry form on https://weblitex.com.
+  weblitexagency@gmail.com, or the inquiry form on https://weblitex.com.
