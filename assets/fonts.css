@@ -1,60 +1,25 @@
-/* Self-hosted fonts (no Google Fonts CDN).
-   Display/headings: Plus Jakarta Sans (variable 200-800) — bold tech-category headlines.
-   Sora kept for legacy pages.
-   Body: Inter (400/500/600/700) — clean, highly readable. */
+/* Self-hosted variable fonts (no Google Fonts CDN).
+   Inter + Plus Jakarta Sans are latin-subset variable fonts: ONE file
+   covers every weight. Keep in sync with the @font-face block at the
+   top of styles.css (homepage loads styles.css only). */
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('../fonts/plus-jakarta-sans.woff2') format('woff2');
+  src: url('../fonts/plus-jakarta-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Sora';
   font-style: normal;
-  font-weight: 600;
+  font-weight: 400 800;
   font-display: swap;
   src: url('fonts/sora-600.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Sora';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('fonts/sora-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Sora';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url('fonts/sora-800.woff2') format('woff2');
-}
-@font-face {
   font-family: 'Inter';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('fonts/inter-400.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('fonts/inter-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('fonts/inter-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('fonts/inter-700.woff2') format('woff2');
+  src: url('fonts/inter-latin.woff2') format('woff2');
 }
