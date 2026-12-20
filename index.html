@@ -192,7 +192,7 @@
 <link rel="manifest" href="site.webmanifest?v=20261209">
 <link rel="preload" href="fonts/plus-jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261215b">
+<link rel="stylesheet" href="styles.css?v=20261220c">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -336,8 +336,8 @@
     <div class="wrap">
       <header class="sec-head reveal">
         <span class="sec-no">What we do</span>
-        <h2>Services that <em>sell.</em></h2>
-        <p>Eight services, done properly. Each one is a complete job &mdash; designed, built and delivered by us, not handed to someone else. <a class="text-link" href="services.html">See all services in detail &rarr;</a></p>
+        <h2>Services that <span class="rotator rotator-services" id="servicesRotator"><span class="rot-word is-active">sell.</span><span class="rot-word">grow.</span><span class="rot-word">trust.</span><span class="rot-word">sales.</span></span></h2>
+        <p>Eight services, done properly. Each one is a complete job &mdash; designed, built and delivered by us, not handed to someone else.</p>
       </header>
       <div class="service-grid">
         <article class="card reveal" id="svc-website">
@@ -411,7 +411,6 @@
             <li>Hands over to WhatsApp</li>
             <li>FAQ mode &mdash; no key needed</li>
           </ul>
-          <a class="text-link text-link-dark" href="services/ai-chatbot.html">AI chatbot in Umerkot &rarr;</a>
           <a class="text-link text-link-dark" href="#contact">Start with this <svg class="ic" aria-hidden="true"><use href="#fa-arrow-right"/></svg></a>
         </article>
         <article class="card reveal" id="svc-gbp">
@@ -574,36 +573,38 @@
       <div class="steps-wrap reveal">
         <div class="steps">
           <article class="step">
-            <span class="step-no" aria-hidden="true">01</span>
+            <span class="step-no" aria-hidden="true"><span class="step-no-base">01</span><span class="step-no-flow">01</span></span>
             <h3>Tell us</h3>
             <p>Send one message about your business &mdash; what you sell, and what your current website does wrong.</p>
           </article>
           <span class="step-connector" aria-hidden="true"><i></i></span>
           <article class="step">
-            <span class="step-no" aria-hidden="true">02</span>
+            <span class="step-no" aria-hidden="true"><span class="step-no-base">02</span><span class="step-no-flow">02</span></span>
             <h3>We design &amp; build</h3>
             <p>We design and build your website, then show you a preview before anything goes live.</p>
           </article>
           <span class="step-connector step-connector-2" aria-hidden="true"><i></i></span>
           <article class="step">
-            <span class="step-no" aria-hidden="true">03</span>
+            <span class="step-no" aria-hidden="true"><span class="step-no-base">03</span><span class="step-no-flow">03</span></span>
             <h3>Launch &amp; grow</h3>
             <p>Your site goes live on your own custom domain &mdash; you choose the domain name, and we put the website live on it &mdash; so customers start finding you on Google and WhatsApp.</p>
           </article>
         </div>
       </div>
-      <p class="cadence reveal">You hear from us every step &mdash; no silent weeks.</p>
+      <p class="cadence reveal"><span class="cadence-badge"><i></i>Live updates</span><span class="cadence-text">You hear from us at <strong>every step</strong> &mdash; <em>no silent weeks, ever.</em></span></p>
     </div>
   </section>
+
+  <div class="wave-divider" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="wave wave-back" d="M0,55 C240,95 420,15 720,45 C1020,75 1200,20 1440,55 L1440,90 L0,90 Z"/><path class="wave wave-mid" d="M0,65 C260,25 480,85 760,55 C1040,25 1220,75 1440,45 L1440,90 L0,90 Z"/><path class="wave wave-front" d="M0,78 C300,45 520,90 820,68 C1100,48 1260,82 1440,62 L1440,90 L0,90 Z"/></svg></div>
 
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="wrap about-grid">
       <div class="about-copy reveal">
         <span class="sec-no">Who we are</span>
-        <h2>About Weblitex</h2>
-        <p><strong>Weblitex Agency is a web development agency in Umerkot, Sindh, Pakistan</strong> — founded 13 September 2026 and rated 5.0 on Google with 7 reviews. We build business websites, online stores, landing pages and website AI chatbots, and we set up Google Business Profiles with local SEO so customers find you on Google, Google Maps and in AI answers.</p>
-        <p>One small team, every project led by the founder. No jargon, no fake promises &mdash; just work that brings customers to your door.</p>
+        <h2>The agency behind <em>Weblitex.</em></h2>
+        <p><strong>Weblitex Agency is a web development and AI services agency based in Umerkot, Sindh, Pakistan</strong> — founded 13 September 2026 and rated 5.0 on Google. We build business websites, online stores and landing pages, set up Google Business Profiles with local SEO, and add practical AI — website chatbots, the Nova voice assistant (pilot) and our AI Workforce trusted AI employee — so customers find you on Google, Google Maps and in AI answers, and get answered day and night.</p>
+        <p>One focused team serving businesses across Sindh and beyond, every project led by the founder. No jargon, no fake promises, no silent weeks &mdash; just complete work, shown to you before it goes live, built to bring customers to your door.</p>
         <ul class="about-points">
           <li><svg class="ic" aria-hidden="true"><use href="#fa-check-circle"/></svg> Based in Umerkot &mdash; we understand local business</li>
           <li><svg class="ic" aria-hidden="true"><use href="#fa-check-circle"/></svg> Everything built in-house &mdash; design, code and AI</li>
@@ -622,9 +623,9 @@
           <li><span>Hours</span><strong>Mon&ndash;Sat &middot; 9:00&ndash;19:00</strong></li>
         </ul>
         <div class="nova-orb">
-          <span class="orb-core" aria-hidden="true">N</span>
+          <span class="orb-core"><img src="assets/nova-logo.svg" alt="Nova official logo" width="30" height="34"></span>
           <span class="orb-ring" aria-hidden="true"></span>
-          <span class="orb-label">Nova &mdash; our AI voice assistant</span>
+          <span class="orb-label"><strong>Nova</strong><small>Our AI voice assistant &mdash; now in pilot</small></span>
         </div>
       </div>
     </div>
