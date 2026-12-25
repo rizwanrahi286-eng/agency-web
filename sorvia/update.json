@@ -1,10 +1,10 @@
 {
-  "version": "6.9.0",
-  "notes": "Spelling and English cleaned throughout, language selector now translates the whole interface (Urdu/Arabic RTL), clear ON/OFF toggle switches, small simple sidebar card, tools more usable with Example/Clear/Download and real results. App and software identical.",
-  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.9.0/Sorvia-Setup-6.9.0.exe",
-  "sha256": "fa9631568143d8da7d379910ceac4d3ac04d92c4dc11ece88ddcee45a6acd1ef",
-  "size": 116465234,
-  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.9.0/Sorvia-6.9.0.apk",
-  "apkSha256": "fee6d88f892e2d3d43182454638fbfe6b8129148b0c3e5eb1e244a35777e26a8",
+  "version": "6.10.0",
+  "notes": "NOMAD-style Command Center status: every tile shows its state (built in, catalog ready, or pack optional), status strip shows Knowledge Base documents, local AI model and version. Own code and branding. App and software identical.",
+  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.10.0/Sorvia-Setup-6.10.0.exe",
+  "sha256": "d15e60d34fe9574a8bc708dabeff651cc458e3b7ce12ef5c93ed783e91b704a9",
+  "size": 116512417,
+  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.10.0/Sorvia-6.10.0.apk",
+  "apkSha256": "9ca0ee394b979f50e75b79ccf10a27e1b43e29549296703d84102860426df38c",
   "apkSize": 615867
 }
