@@ -1,10 +1,10 @@
 {
-  "version": "6.8.0",
-  "notes": "Proper English throughout (broken auto-translator removed), fixed logo header in the sidebar, full-page Sorvia AI chatbot, 260 unique professional tools with no duplicates or fake ratings, generic search, fixed welcome name. App and software identical.",
-  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.8.0/Sorvia-Setup-6.8.0.exe",
-  "sha256": "18ff595394d94a78592b7ace414cf7c418325622026074a6c26ddb022a0dc908",
-  "size": 116462236,
-  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.8.0/Sorvia-6.8.0.apk",
-  "apkSha256": "6f8a37a44e15b53d3786629ec631fe8cb0fda77866e866819cc72993e5cf8906",
-  "apkSize": 607675
+  "version": "6.9.0",
+  "notes": "Spelling and English cleaned throughout, language selector now translates the whole interface (Urdu/Arabic RTL), clear ON/OFF toggle switches, small simple sidebar card, tools more usable with Example/Clear/Download and real results. App and software identical.",
+  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.9.0/Sorvia-Setup-6.9.0.exe",
+  "sha256": "fa9631568143d8da7d379910ceac4d3ac04d92c4dc11ece88ddcee45a6acd1ef",
+  "size": 116465234,
+  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.9.0/Sorvia-6.9.0.apk",
+  "apkSha256": "fee6d88f892e2d3d43182454638fbfe6b8129148b0c3e5eb1e244a35777e26a8",
+  "apkSize": 615867
 }
