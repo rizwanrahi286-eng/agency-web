@@ -1,10 +1,10 @@
 {
-  "version": "6.7.0",
-  "notes": "Professional English interface with language selector, fixed sidebar, single custom scrollbar, login fits screen, official S logo everywhere, local Ollama offline AI connection, professional settings. App and software identical.",
-  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.7.0/Sorvia-Setup-6.7.0.exe",
-  "sha256": "88e3d60a4745462c4fa7eee396be21fd63f21a760d3085772e8fa5d95a537a52",
-  "size": 116426003,
-  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.7.0/Sorvia-6.7.0.apk",
-  "apkSha256": "646c8e43f600789108c327c474a1fe95a47a25362a25390c4c79ed45386d5165",
-  "apkSize": 611771
+  "version": "6.8.0",
+  "notes": "Proper English throughout (broken auto-translator removed), fixed logo header in the sidebar, full-page Sorvia AI chatbot, 260 unique professional tools with no duplicates or fake ratings, generic search, fixed welcome name. App and software identical.",
+  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.8.0/Sorvia-Setup-6.8.0.exe",
+  "sha256": "23f52ce85c6f69c2959a2a77079a7b1ee14fe2e961487c99f655c44762a3ddea",
+  "size": 116447853,
+  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.8.0/Sorvia-6.8.0.apk",
+  "apkSha256": "dc4db203c8a045b375a1276ee3066435b8357cb0e0742a7271689893da7aa771",
+  "apkSize": 607675
 }
