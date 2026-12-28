@@ -1,10 +1,10 @@
 {
-  "version": "6.12.0",
-  "notes": "Education Library: MIT OpenCourseWare 10-course offline repository inside Education (CS, AI, Math, Business, Engineering) in Sorvia original black/gold theme, with Next Up, per-profile status and progress tracking on device, filters, search, official links and exact local folder paths. Course files download separately from official MIT OCW. App and software identical.",
-  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.12.0/Sorvia-Setup-6.12.0.exe",
-  "sha256": "35f9004f48c29f63720d47520487033f57dbd3e430a2b51ba0a5a82cf2e6fbef",
-  "size": 116447852,
-  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.12.0/Sorvia-6.12.0.apk",
-  "apkSha256": "dae8e5dd697b06dd2330330df13e8bab129edd8cb98890e5edaaf701c9a15880",
-  "apkSize": 619963
+  "version": "6.13.0",
+  "notes": "Kiwix / Wikipedia Shelf in Information Library: 13 offline Wikipedia packs (Urdu, Simple English, Medicine, Computer, Mathematics, full English) with sizes verified on the official Kiwix listing on 28 Dec 2026, a 6.7 GB recommended starter bundle, storage planner, per-pack status tracking on device, official download links and the exact local folder. Packs download separately and open in the free Kiwix reader; they are not inside Sorvia. App and software identical.",
+  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.13.0/Sorvia-Setup-6.13.0.exe",
+  "sha256": "4abeada4532dd37cd5ff46facd8459e9444f2cacad225f3017923e5cb4195659",
+  "size": 116403840,
+  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.13.0/Sorvia-6.13.0.apk",
+  "apkSha256": "bfb0e2407a548457c2c43f56fe912e67a188f703745e3f5801377b41d28d7873",
+  "apkSize": 624059
 }
