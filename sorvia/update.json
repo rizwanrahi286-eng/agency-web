@@ -1,10 +1,10 @@
 {
-  "version": "6.13.0",
-  "notes": "Kiwix / Wikipedia Shelf in Information Library: 13 offline Wikipedia packs (Urdu, Simple English, Medicine, Computer, Mathematics, full English) with sizes verified on the official Kiwix listing on 28 Dec 2026, a 6.7 GB recommended starter bundle, storage planner, per-pack status tracking on device, official download links and the exact local folder. Packs download separately and open in the free Kiwix reader; they are not inside Sorvia. App and software identical.",
-  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.13.0/Sorvia-Setup-6.13.0.exe",
-  "sha256": "4abeada4532dd37cd5ff46facd8459e9444f2cacad225f3017923e5cb4195659",
-  "size": 116403840,
-  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.13.0/Sorvia-6.13.0.apk",
-  "apkSha256": "bfb0e2407a548457c2c43f56fe912e67a188f703745e3f5801377b41d28d7873",
+  "version": "6.14.0",
+  "notes": "Pakistan Maps Shelf in Offline Maps: 17 street-data packs with sizes verified on the official Geofabrik server on 29 Dec 2026 (Pakistan full OSM PBF only 152 MB, GeoPackage 365 MB, Shapefile 361 MB, vector tiles 618 MB, neighbours and Asia packs), storage planner, per-pack status tracking on device, official download links and the exact local folder, plus free phone navigation guidance (Organic Maps / OsmAnd). Packs download separately; raw PBF data is not navigation by itself and is not inside Sorvia. App and software identical.",
+  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.14.0/Sorvia-Setup-6.14.0.exe",
+  "sha256": "0b842a2c1b6055fe0239f9c231272d2438df7c96a5943f2f269f1ccc7af4328a",
+  "size": 116472892,
+  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.14.0/Sorvia-6.14.0.apk",
+  "apkSha256": "1538d12fd9027140cd64580adaa549444559fe5dc3d69e85547f65bcaeb403f7",
   "apkSize": 624059
 }
