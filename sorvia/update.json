@@ -1,10 +1,10 @@
 {
-  "version": "6.14.1",
-  "notes": "Android crash fix for low-end phones (Itel A70 / Unisoc): stable WebView rendering, renderer recovery instead of instant close, lighter small-screen visuals, delayed update check. Same Pakistan Maps Shelf as v6.14.0. App and software identical.",
-  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.14.1/Sorvia-Setup-6.14.1.exe",
-  "sha256": "312f630c7d2b02949aca24bec70e211a0d70c566903b2eb3e6de92962fbe5039",
-  "size": 116499197,
-  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.14.1/Sorvia-6.14.1.apk",
-  "apkSha256": "4a67abe6e04f3f766c413ee96e2802445bbdb29862b26e722e27d09ddf4654a6",
-  "apkSize": 624059
+  "version": "6.15.0",
+  "notes": "Offline School Shelf in Education: Kolibri 0.19.5 (MIT, Urdu interface) + Khan Academy channel (import one topic, whole channel can be very large) + OpenStax free PDF textbooks + PhET simulations + Anki. 9 items with starter steps, on-device status tracking and export plan. Platform/courses download separately from official pages. App and software identical. Includes 6.14.1 Android crash fix.",
+  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.15.0/Sorvia-Setup-6.15.0.exe",
+  "sha256": "01f2e55ef653751d61f85e8fe8ed14c9e2c2fd428a6ac101765193c479810f21",
+  "size": 116483566,
+  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.15.0/Sorvia-6.15.0.apk",
+  "apkSha256": "b31b450113d3efb7eac2281db930ba20541e3117c241bb698f363f9556462619",
+  "apkSize": 628155
 }
