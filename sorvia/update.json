@@ -1,10 +1,10 @@
 {
-  "version": "6.16.0",
-  "notes": "Offline AI Model Shelf in Settings > AI & Voice: 7 Ollama models with verified download sizes (qwen3:4b 2.5GB recommended starter), RAM Fit Checker (4/8/16/32 GB), copy pull command, Use in Sorvia AI button, on-device status tracking and export plan. Models download separately from the Ollama official library; RAM fit is an estimate, not a guarantee. App and software identical. Includes 6.14.1 Android crash fix.",
-  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.16.0/Sorvia-Setup-6.16.0.exe",
-  "sha256": "67c360087ea6f2e7d9d9a049b372fc3c5a23d08bcc55e8ce53d916e6dbe221a4",
-  "size": 116517932,
-  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.16.0/Sorvia-6.16.0.apk",
-  "apkSha256": "252e5828a2c214dfae3ab8d24a2efe63d22012474330ae6047ced058d09742da",
-  "apkSize": 632251
+  "version": "6.17.0",
+  "notes": "Urdu Voice Pack in Settings > AI & Voice: device voice detection (Urdu/Hindi/English counts), voice picker, speed/pitch controls, Urdu script test phrases, custom text Sunao/Stop, Listen/Stop on every AI answer and auto-speak when Voice answers is ON. Piper Urdu voices shelf (Fasih male + Aegis female, MIT, verified 31 Dec 2026) with status tracking, copy command and export plan. Honest state: built-in speech uses the device voice (Urdu voice must be installed on the device; Roman Urdu may be misread, Urdu script is best); Piper engine/voices download separately and are not inside Sorvia. Phone voice test pending. App and software identical. Includes 6.14.1 Android crash fix.",
+  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.17.0/Sorvia-Setup-6.17.0.exe",
+  "sha256": "7da095c3c27602ea518953c63730c51dc97c3c2c5977f2eb6b72c5bcced54823",
+  "size": 116416220,
+  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.17.0/Sorvia-6.17.0.apk",
+  "apkSha256": "8265dde42b0890668fa629c5004057d3eadbe7db2d2a3190dff52331cb6b8e65",
+  "apkSize": 636347
 }
