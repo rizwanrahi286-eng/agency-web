@@ -1,10 +1,10 @@
 {
-  "version": "6.15.0",
-  "notes": "Offline School Shelf in Education: Kolibri 0.19.5 (MIT, Urdu interface) + Khan Academy channel (import one topic, whole channel can be very large) + OpenStax free PDF textbooks + PhET simulations + Anki. 9 items with starter steps, on-device status tracking and export plan. Platform/courses download separately from official pages. App and software identical. Includes 6.14.1 Android crash fix.",
-  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.15.0/Sorvia-Setup-6.15.0.exe",
-  "sha256": "01f2e55ef653751d61f85e8fe8ed14c9e2c2fd428a6ac101765193c479810f21",
-  "size": 116483566,
-  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.15.0/Sorvia-6.15.0.apk",
-  "apkSha256": "b31b450113d3efb7eac2281db930ba20541e3117c241bb698f363f9556462619",
-  "apkSize": 628155
+  "version": "6.16.0",
+  "notes": "Offline AI Model Shelf in Settings > AI & Voice: 7 Ollama models with verified download sizes (qwen3:4b 2.5GB recommended starter), RAM Fit Checker (4/8/16/32 GB), copy pull command, Use in Sorvia AI button, on-device status tracking and export plan. Models download separately from the Ollama official library; RAM fit is an estimate, not a guarantee. App and software identical. Includes 6.14.1 Android crash fix.",
+  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.16.0/Sorvia-Setup-6.16.0.exe",
+  "sha256": "67c360087ea6f2e7d9d9a049b372fc3c5a23d08bcc55e8ce53d916e6dbe221a4",
+  "size": 116517932,
+  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.16.0/Sorvia-6.16.0.apk",
+  "apkSha256": "252e5828a2c214dfae3ab8d24a2efe63d22012474330ae6047ced058d09742da",
+  "apkSize": 632251
 }
