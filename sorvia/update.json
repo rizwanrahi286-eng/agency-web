@@ -1,10 +1,10 @@
 {
-  "version": "6.17.0",
-  "notes": "Urdu Voice Pack in Settings > AI & Voice: device voice detection (Urdu/Hindi/English counts), voice picker, speed/pitch controls, Urdu script test phrases, custom text Sunao/Stop, Listen/Stop on every AI answer and auto-speak when Voice answers is ON. Piper Urdu voices shelf (Fasih male + Aegis female, MIT, verified 31 Dec 2026) with status tracking, copy command and export plan. Honest state: built-in speech uses the device voice (Urdu voice must be installed on the device; Roman Urdu may be misread, Urdu script is best); Piper engine/voices download separately and are not inside Sorvia. Phone voice test pending. App and software identical. Includes 6.14.1 Android crash fix.",
-  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.17.0/Sorvia-Setup-6.17.0.exe",
-  "sha256": "7da095c3c27602ea518953c63730c51dc97c3c2c5977f2eb6b72c5bcced54823",
-  "size": 116416220,
-  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.17.0/Sorvia-6.17.0.apk",
-  "apkSha256": "8265dde42b0890668fa629c5004057d3eadbe7db2d2a3190dff52331cb6b8e65",
-  "apkSize": 636347
+  "version": "6.19.0",
+  "notes": "Offline Data-Pack Verifier in Data Tools: select any ZIM/APK/EXE/GGUF/ZIP pack and Sorvia computes its SHA-256 on this device in 4 MB chunks (large files never load fully into memory), paste the publisher .sha256 hash for instant MATCH/MISMATCH, file-type sniffing, on-device history and report export. A match proves the file is byte-for-byte the publisher file, not that it is safe. Includes Emergency Kit (6.18) and Urdu Voice Pack (6.17). App and software identical. Account backend not live yet.",
+  "url": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.19.0/Sorvia-Setup-6.19.0.exe",
+  "sha256": "47b375a7445018090e5976fdee34c628e12c302c3274014f9b3adf5fd84aa46e",
+  "size": 116510653,
+  "apkUrl": "https://github.com/rizwanrahi286-eng/sorvia-updates/releases/download/v6.19.0/Sorvia-6.19.0.apk",
+  "apkSha256": "549bdfcf71d1fe09ad3fdb52b6e090aea94e462916db584e13a15490f187958b",
+  "apkSize": 644539
 }
